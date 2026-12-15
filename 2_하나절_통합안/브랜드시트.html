@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하나절 브랜드 시트 (가상 브랜드 시안)</title>
+<style>
+  :root{
+    --cream:#FBF3E4; --ink:#4A3322; --basalt:#3B3633;
+    --spring:#E3A0B0; --summer:#3FA7B0; --autumn:#C9922E; --winter:#B83A3A;
+    --line:#e6d9c3; --kraft:#C8A67A;
+    --serif:"Noto Serif KR","Nanum Myeongjo","Batang",serif;
+    --sans:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:#f4ede0;color:var(--ink);line-height:1.55}
+  header,section,footer{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{padding-top:40px;padding-bottom:8px}
+  header h1{font-family:var(--serif);font-size:30px;letter-spacing:-.02em}
+  header p{margin-top:8px;color:#7a6650;font-size:15px}
+  .notice{margin-top:14px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:14px;color:#6b5a46}
+  section{padding-top:40px;padding-bottom:4px}
+  h2{font-size:21px;margin-bottom:4px}
+  .desc{font-size:14px;color:#7a6650;margin-bottom:18px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+  .row{display:flex;flex-wrap:wrap;gap:20px}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo svg{flex:none}
+  .logo .word{font-family:var(--serif);font-weight:700;letter-spacing:-.04em;line-height:1}
+  .logo .sub{font-size:.28em;letter-spacing:.3em;font-weight:600;opacity:.7;margin-top:.5em;display:block;font-family:var(--sans)}
+  .logo .word{white-space:nowrap}
+  .grid4 .tile{padding:20px 12px}
+  .grid4 .logo{gap:10px}
+  .lg{--s:64px}
+  .lg svg{width:var(--s);height:var(--s)}
+  .lg .word{font-size:calc(var(--s)*.78)}
+  .tile{flex:1 1 240px;border-radius:12px;padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px}
+  .tile .cap{font-size:12px;opacity:.75}
+  .tile.light{background:var(--cream);border:1px solid var(--line)}
+  .tile.dark{background:var(--basalt);color:#fff}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .rules{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;font-size:14px}
+  .rules div{padding:10px 14px;border-radius:10px;background:#fbf7ef;border:1px solid var(--line)}
+  .rules .no{background:#fdf1ef}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+  .sw{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .sw .c{height:84px}
+  .sw .t{padding:10px 12px;font-size:13px}
+  .sw b{display:block;font-size:14px}
+  .type .big{font-family:var(--serif);font-size:44px;font-weight:700;letter-spacing:-.03em}
+  .type .body{font-size:17px;margin-top:6px}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .voice{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:15px}
+  .voice div{padding:12px 14px;border-radius:10px;background:#fbf7ef;border:1px solid var(--line)}
+  .voice .no{background:#fdf1ef;text-decoration:line-through;color:#8a6a60}
+
+  /* ===== 패키지 ===== */
+  .pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
+  .item h3{font-size:15px;margin-bottom:10px}
+  .item .note{font-size:13px;color:#7a6650;margin-top:8px}
+  /* 상자 */
+  .box{container-type:inline-size;aspect-ratio:4/3;background:var(--kraft);border-radius:8px;position:relative;box-shadow:0 10px 24px rgba(60,40,20,.25);overflow:hidden}
+  .box::before{content:"";position:absolute;inset:4cqw;border:1px dashed rgba(74,51,34,.35);border-radius:4px}
+  .box .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;text-align:center}
+  .box .inner svg{width:22cqw;height:22cqw}
+  .box .nm{font-family:var(--serif);font-size:11cqw;font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1}
+  .box .sl{font-size:3.6cqw;color:var(--ink);letter-spacing:.08em}
+  .box .tag{position:absolute;right:6cqw;bottom:5cqw;font-size:3cqw;background:var(--cream);color:var(--ink);padding:.8cqw 3cqw;border-radius:999px}
+  /* 패스포트 */
+  .pass{container-type:inline-size;aspect-ratio:3/4;background:var(--cream);border-radius:8px;position:relative;box-shadow:0 10px 24px rgba(60,40,20,.2);border:1px solid var(--line)}
+  .pass .in{position:absolute;inset:0;padding:8cqw;display:flex;flex-direction:column}
+  .pass .head{display:flex;align-items:center;gap:3cqw}
+  .pass .head .logo-slot{width:11cqw;height:11cqw;flex:none}
+  .pass .head svg{width:100%;height:100%}
+  .pass .head b{font-family:var(--serif);font-size:7cqw}
+  .pass .ttl{font-family:var(--serif);font-size:7.5cqw;font-weight:700;margin-top:7cqw;line-height:1.25}
+  .pass .stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:4cqw;margin-top:6cqw}
+  .pass .stamps i{aspect-ratio:1;border:1.6px dashed rgba(74,51,34,.45);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:5cqw;color:#8a7760}
+  .pass .stamps i.on{border-style:solid;border-color:var(--spring);color:var(--spring);font-weight:700;background:rgba(227,160,176,.12)}
+  .pass .foot{margin-top:auto;font-size:4.2cqw;color:#7a6650;line-height:1.6}
+  .pass .ttl span{font-size:4.4cqw!important}
+  /* 엽서 */
+  .post{container-type:inline-size;aspect-ratio:3/2;border-radius:6px;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(60,40,20,.2)}
+  .post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .post .txt{position:absolute;left:5cqw;top:5cqw;font-family:var(--serif);font-weight:700;font-size:8cqw;line-height:1.2;color:var(--ink)}
+  .post .mk{position:absolute;right:3cqw;bottom:2.5cqw;font-size:2.6cqw;color:#fff;background:rgba(40,28,18,.55);padding:.6cqw 2cqw;border-radius:999px}
+  .post.back{background:#fffdf8;border:1px solid var(--line)}
+  .post.back .in{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:4cqw;padding:5cqw}
+  .post.back .lines{display:flex;flex-direction:column;justify-content:flex-end;gap:5cqw}
+  .post.back .lines i{display:block;border-bottom:1px solid #d9ccb4;height:1px}
+  .post.back .stampbox{border:1px solid #d9ccb4;width:12cqw;height:14cqw;justify-self:end;font-size:2.4cqw;color:#a39580;display:flex;align-items:center;justify-content:center;text-align:center}
+  .post.back .msg{font-size:4cqw;color:#7a6650;align-self:end}
+  /* 안내 카드 */
+  .safety{container-type:inline-size;aspect-ratio:4/3;background:var(--cream);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 20px rgba(60,40,20,.15);position:relative}
+  .safety .in{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column;gap:3cqw}
+  .safety h4{font-family:var(--serif);font-size:8cqw}
+  .safety li{font-size:5cqw;margin-left:6cqw;line-height:1.6}
+  .safety .src{margin-top:auto;font-size:3.8cqw;color:#8a7760;line-height:1.5}
+  /* 스티커 */
+  .stk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#fff;border:1px dashed #d9ccb4;border-radius:10px;padding:18px}
+  .stk svg{width:100%;height:auto}
+  .gift{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .gift div{padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px}
+  .gift b{display:block;margin-bottom:4px}
+  footer{padding-top:30px;padding-bottom:60px;font-size:13px;color:#8a7760}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>하나절 브랜드 시트</h1>
+  <p>이 계절엔, 이것 하나. · 제주 계절 체험 팝업 브랜드 (가제)</p>
+  <div class="notice">가상 브랜드의 시안입니다. 실제 상표 등록, 제작, 운영은 하지 않았습니다.</div>
+</header>
+
+<!-- 1. 로고 -->
+<section>
+  <h2>1. 로고</h2>
+  <p class="desc">원을 네 칸으로 나눠 네 계절을 뜻하고, <b>한 칸만</b> 계절색으로 채웁니다. 이 계절엔, 이것 하나.</p>
+  <div class="panel">
+    <div class="row">
+      <div class="tile light"><div class="logo lg" data-season="spring" style="--s:96px"></div><span class="cap">기본형 (밝은 바탕)</span></div>
+      <div class="tile dark"><div class="logo lg" data-season="spring" data-dark="1" style="--s:96px"></div><span class="cap">어두운 바탕</span></div>
+    </div>
+    <h2 style="font-size:16px;margin:22px 0 10px">계절별 버전</h2>
+    <div class="grid4">
+      <div class="tile light"><div class="logo lg" data-season="spring" style="--s:56px"></div><span class="cap">봄 · 왼쪽 위 칸</span></div>
+      <div class="tile light"><div class="logo lg" data-season="summer" style="--s:56px"></div><span class="cap">여름 · 오른쪽 위 칸</span></div>
+      <div class="tile light"><div class="logo lg" data-season="autumn" style="--s:56px"></div><span class="cap">가을 · 오른쪽 아래 칸</span></div>
+      <div class="tile light"><div class="logo lg" data-season="winter" style="--s:56px"></div><span class="cap">겨울 · 왼쪽 아래 칸</span></div>
+    </div>
+    <div class="rules">
+      <div>바탕이 밝으면 진갈색, 어두우면 흰색 글자</div>
+      <div>원 지름의 절반만큼 여백 두기</div>
+      <div>계절색 칸 외에 다른 색을 넣지 않기</div>
+      <div class="no">글자를 늘리거나 기울이거나 그림자 넣기 금지</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 색 -->
+<section>
+  <h2>2. 색</h2>
+  <p class="desc">따뜻한 크림 바탕이 중심이고, 계절색은 포인트로만 씁니다.</p>
+  <div class="swatches">
+    <div class="sw"><div class="c" style="background:#FBF3E4"></div><div class="t"><b>크림</b>#FBF3E4 · 바탕</div></div>
+    <div class="sw"><div class="c" style="background:#4A3322"></div><div class="t"><b>진갈색</b>#4A3322 · 글자</div></div>
+    <div class="sw"><div class="c" style="background:#3B3633"></div><div class="t"><b>현무암</b>#3B3633 · 보조</div></div>
+    <div class="sw"><div class="c" style="background:#E3A0B0"></div><div class="t"><b>벚꽃분홍</b>#E3A0B0 · 봄</div></div>
+    <div class="sw"><div class="c" style="background:#3FA7B0"></div><div class="t"><b>바다청록</b>#3FA7B0 · 여름</div></div>
+    <div class="sw"><div class="c" style="background:#C9922E"></div><div class="t"><b>억새금빛</b>#C9922E · 가을</div></div>
+    <div class="sw"><div class="c" style="background:#B83A3A"></div><div class="t"><b>동백붉음</b>#B83A3A · 겨울</div></div>
+  </div>
+</section>
+
+<!-- 3. 글자와 말투 -->
+<section>
+  <h2>3. 글자와 말투</h2>
+  <div class="two">
+    <div class="panel type">
+      <div class="big">봄엔, 걷자.</div>
+      <p class="body">제목은 명조 계열(Noto Serif KR), 본문은 고딕 계열(Noto Sans KR 또는 Pretendard)을 씁니다. 무료로 쓸 수 있는 글꼴이며, 사용 조건은 제출 전에 한 번 확인합니다. (확인 필요)</p>
+    </div>
+    <div class="panel">
+      <div class="voice">
+        <div>걷자.</div><div class="no">인생샷 명소</div>
+        <div>서두르지 말고.</div><div class="no">핫플, 꼭 가야 할</div>
+        <div>잠시 쉬어 가요.</div><div class="no">놓치면 후회!</div>
+        <div>해 지기 전에 내려와요.</div><div class="no">빨리 서두르세요</div>
+      </div>
+      <p style="font-size:13px;color:#7a6650;margin-top:10px">왼쪽은 쓰는 말, 오른쪽(줄 그음)은 쓰지 않는 말입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 패키지 -->
+<section>
+  <h2>4. 패키지: 하나절 계절 키트</h2>
+  <p class="desc">팝업에서 체험을 마친 분께 드리는 종이 상자 키트입니다. (아래는 봄 예시)</p>
+  <div class="pack">
+
+    <div class="item">
+      <h3>키트 상자</h3>
+      <div class="box">
+        <div class="inner">
+          <div class="logo-slot" data-season="spring" data-ink="1" data-size="22"></div>
+          <div class="nm">하나절</div>
+          <div class="sl">이 계절엔, 이것 하나.</div>
+        </div>
+        <span class="tag">봄 키트</span>
+      </div>
+      <p class="note">종이 상자 한 개. 비닐 포장은 줄입니다. (가안)</p>
+    </div>
+
+    <div class="item">
+      <h3>패스포트 카드</h3>
+      <div class="pass"><div class="in">
+        <div class="head"><div class="logo-slot" data-season="spring" data-ink="1"></div><b>하나절</b></div>
+        <div class="ttl">봄 · 꽃길 걷기<br><span style="font-size:.6em;font-weight:500">체험마다 스탬프를 모아 보세요</span></div>
+        <div class="stamps"><i class="on">1</i><i class="on">2</i><i>3</i></div>
+        <div class="foot">이름 ______________<br>서두르지 말고, 안전한 길로만 걸어요.</div>
+      </div></div>
+      <p class="note">접수할 때 받고, 체험 구간의 스탬프 지점에서 도장을 찍습니다.</p>
+    </div>
+
+    <div class="item">
+      <h3>안전·매너 카드</h3>
+      <div class="safety"><div class="in">
+        <h4>봄 · 꽃길을 걸을 때</h4>
+        <ul>
+          <li>꽃길 사진은 도로 밖 안전한 곳에서 찍어요.</li>
+          <li>꽃과 나무는 꺾지 않아요.</li>
+          <li>쓰레기는 되가져가요.</li>
+        </ul>
+        <div class="src">꽃 피는 시기와 운영 정보는 해마다 달라요. 방문 전 공식 안내를 확인하세요.</div>
+      </div></div>
+      <p class="note">계절마다 안전 문구가 바뀝니다.</p>
+    </div>
+
+  </div>
+
+  <h2 style="font-size:16px;margin:30px 0 10px">스티커 (계절별 4종)</h2>
+  <div class="stk" id="stickers"></div>
+
+  <h2 style="font-size:16px;margin:30px 0 10px">계절 선물 1가지 (가안)</h2>
+  <div class="gift">
+    <div><b style="color:var(--spring)">봄 · 책갈피</b>꽃길 지도가 그려진 종이 책갈피</div>
+    <div><b style="color:var(--summer)">여름 · 방수 파우치</b>젖으면 안 되는 물건을 넣는 작은 파우치</div>
+    <div><b style="color:var(--autumn)">가을 · 반사 스티커</b>가방에 붙이는 안전용 스티커</div>
+    <div><b style="color:var(--winter)">겨울 · 티백</b>동백 차 느낌의 따뜻한 차 한 봉지</div>
+  </div>
+  <p style="font-size:13px;color:#7a6650;margin-top:8px">선물의 종류와 안전성은 실제 제작 때 확인합니다. (확인 필요)</p>
+</section>
+
+<footer>
+  ※ 가상 브랜드 시안입니다. 로고와 패키지는 코드로 그린 시안입니다. 상표 등록과 글꼴 사용 조건은 실제 사용 전에 확인해야 합니다.
+</footer>
+
+<script>
+  const COL = {spring:'#E3A0B0',summer:'#3FA7B0',autumn:'#C9922E',winter:'#B83A3A'};
+  const QUAD = {
+    spring:'M50 50 L50 10 A40 40 0 0 0 10 50 Z',
+    summer:'M50 50 L50 10 A40 40 0 0 1 90 50 Z',
+    autumn:'M50 50 L90 50 A40 40 0 0 1 50 90 Z',
+    winter:'M50 50 L50 90 A40 40 0 0 1 10 50 Z'
+  };
+  function mark(season, ink){
+    const stroke = ink;
+    let s = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="하나절 로고">';
+    for (const k of Object.keys(QUAD)){
+      const on = k===season;
+      s += `<path d="${QUAD[k]}" fill="${on?COL[k]:'none'}" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    }
+    return s + '</svg>';
+  }
+  // 가로형 로고 (아이콘 + 글자)
+  document.querySelectorAll('.logo.lg').forEach(el=>{
+    const dark = el.dataset.dark==='1';
+    const ink = dark ? '#ffffff' : '#4A3322';
+    el.innerHTML = mark(el.dataset.season, ink) +
+      `<div class="word" style="color:${ink}">하나절<span class="sub">HANAJEOL</span></div>`;
+  });
+  // 아이콘만
+  document.querySelectorAll('.logo-slot').forEach(el=>{
+    el.innerHTML = mark(el.dataset.season, '#4A3322');
+    const sz = el.dataset.size;
+    const svg = el.querySelector('svg');
+    if(!sz){ svg.style.width='100%'; svg.style.height='100%'; }
+  });
+  // 스티커
+  const st = document.getElementById('stickers');
+  ['spring','summer','autumn','winter'].forEach(k=>{
+    const names={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
+    st.insertAdjacentHTML('beforeend',
+      `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="48" fill="#FBF3E4" stroke="#e0d2b8" stroke-width="1.5"/>
+       <g transform="translate(22 8) scale(.56)">${QUADS(k)}</g>
+       <text x="50" y="80" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="12" font-weight="700" fill="#4A3322">${names[k]} 하나절</text></svg>`);
+  });
+  function QUADS(season){
+    return Object.keys(QUAD).map(k=>`<path d="${QUAD[k]}" fill="${k===season?COL[k]:'none'}" stroke="#4A3322" stroke-width="3" stroke-linejoin="round"/>`).join('');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하나절 · 제주 계절 체험 팝업 (가상 브랜드 시안)</title>
+<style>
+  :root{
+    --cream:#FBF3E4; --paper:#fffdf8; --ink:#4A3322; --muted:#7a6650; --basalt:#3B3633; --line:#e6d9c3;
+    --spring:#E3A0B0; --summer:#3FA7B0; --autumn:#C9922E; --winter:#B83A3A;
+    --accent:var(--spring);
+    --serif:"Noto Serif KR","Nanum Myeongjo","Batang",serif;
+    --sans:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;font-size:16px}
+  body{word-break:keep-all;overflow-wrap:break-word}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .demo{background:var(--basalt);color:#fff;font-size:13px;text-align:center;padding:8px 12px}
+
+  /* 상단 메뉴 */
+  nav.top{position:sticky;top:0;z-index:10;background:rgba(251,243,228,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand svg{width:30px;height:30px}
+  .brand b{font-family:var(--serif);font-size:21px;letter-spacing:-.04em}
+  nav.top ul{display:flex;gap:18px;list-style:none;font-size:14px}
+  nav.top a.l{text-decoration:none;color:var(--muted)}
+  nav.top a.l:hover{color:var(--ink)}
+
+  /* 첫 화면 */
+  .hero{position:relative;color:#fff;min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,20,12,.82) 8%,rgba(30,20,12,.25) 60%,rgba(30,20,12,.05))}
+  .hero .in{position:relative;z-index:1;padding:90px 22px 44px;width:100%}
+  .hero small{letter-spacing:.2em;font-size:13px;opacity:.9}
+  .hero h1{font-family:var(--serif);font-size:clamp(40px,7vw,68px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 12px}
+  .hero p.lead{font-size:18px;max-width:520px;opacity:.95}
+  .next{margin-top:26px;display:inline-block;background:rgba(255,253,248,.96);color:var(--ink);border-radius:16px;padding:16px 20px;max-width:100%}
+  .next .tag{font-size:12px;font-weight:700;color:#fff;background:var(--winter);padding:2px 10px;border-radius:999px}
+  .next h3{font-family:var(--serif);font-size:22px;margin:8px 0 2px}
+  .next p{font-size:14px;color:var(--muted)}
+  .btn{display:inline-block;margin-top:12px;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:600;border:0;cursor:pointer;font-family:inherit}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:6px}
+
+  section{padding:64px 0 6px}
+  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--muted);font-weight:700}
+  h2{font-family:var(--serif);font-size:clamp(26px,4vw,34px);letter-spacing:-.03em;margin:6px 0 8px}
+  .sub{color:var(--muted);max-width:640px}
+
+  /* 소개 */
+  .intro3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+  .intro3 div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .intro3 b{font-family:var(--serif);font-size:19px;display:block;margin-bottom:4px}
+
+  /* 일정 */
+  .schedule{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:26px;align-items:start}
+  @media(max-width:820px){.schedule{grid-template-columns:1fr}}
+  .cards{display:grid;gap:12px}
+  .pcard{display:grid;grid-template-columns:84px 1fr;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;text-align:left;font-family:inherit;color:inherit;width:100%}
+  .pcard:hover{border-color:var(--c)}
+  .pcard img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+  .pcard .s{font-size:12px;font-weight:700;color:var(--c)}
+  .pcard h3{font-family:var(--serif);font-size:19px;margin:1px 0}
+  .pcard p{font-size:14px;color:var(--muted)}
+  .mapbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .mapbox svg{width:100%;height:auto;display:block}
+  .mapbox .cap{font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* 체험 */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px}
+  .tab{padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-family:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+  .exp{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  @media(max-width:820px){.exp{grid-template-columns:1fr}}
+  .exp .pic{position:relative;min-height:340px}
+  .exp .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .exp .pic .badge{position:absolute;left:14px;top:14px;background:rgba(255,253,248,.92);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;color:var(--c)}
+  .exp .body{padding:26px 26px 26px 4px}
+  @media(max-width:820px){.exp .body{padding:20px}}
+  .exp h3{font-family:var(--serif);font-size:28px;letter-spacing:-.03em}
+  .exp .one{color:var(--muted);margin:2px 0 14px}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .facts span{font-size:13px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+  .exp h4{font-size:14px;margin:14px 0 4px;color:var(--c)}
+  .exp ol,.exp ul{margin-left:20px;font-size:15px}
+  .safebox{margin-top:14px;background:#fdf6ef;border:1px solid #efd8c0;border-radius:12px;padding:12px 14px;font-size:14px}
+  .safebox b{display:block;margin-bottom:2px}
+
+  /* 방문 순서 */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px;counter-reset:s}
+  .steps div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;counter-increment:s;font-size:14px}
+  .steps div::before{content:counter(s);display:flex;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-bottom:8px}
+  .steps b{display:block;font-size:15px}
+
+  /* 예약 */
+  .res{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:start}
+  @media(max-width:820px){.res{grid-template-columns:1fr}}
+  form{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+  label{font-size:14px;font-weight:600;display:grid;gap:5px}
+  select,input{font-family:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid #d9ccb4;background:#fff;color:var(--ink)}
+  .result{background:#fff;border:1px dashed #cdbd9f;border-radius:16px;padding:20px;font-size:15px}
+  .result b{font-family:var(--serif);font-size:19px;display:block;margin-bottom:6px}
+  .note{font-size:13px;color:var(--muted)}
+
+  /* 예약 */
+  .pricebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+  .pricebar div{background:var(--cream);border-radius:12px;padding:8px 16px}
+  .pricebar .on{background:var(--ink);color:#fff}
+  .pricebar .on span{color:#e6dccb}
+  .pricebar span{font-size:13px;color:var(--muted);display:block}
+  .pricebar b{font-family:var(--serif);font-size:22px}
+  .pricebar p{font-size:13px;color:var(--muted);flex:1;min-width:220px}
+  .lb{font-size:14px;font-weight:600;margin-bottom:6px}
+  .lb small{font-weight:400;color:var(--muted)}
+  .slots{display:flex;flex-wrap:wrap;gap:8px}
+  .slot{font-family:inherit;border:1.5px solid #d9ccb4;background:#fff;border-radius:12px;padding:8px 14px;cursor:pointer;color:var(--ink);text-align:center;min-width:92px}
+  .slot b{display:block;font-size:16px}
+  .slot span{font-size:12px;color:var(--muted)}
+  .slot[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .slot[aria-pressed="true"] span{color:#e6dccb}
+  .slot:disabled{opacity:.45;cursor:not-allowed}
+  .total{background:var(--cream);border-radius:12px;padding:10px 14px;font-size:15px}
+  .total b{font-family:var(--serif);font-size:20px}
+  .total small{color:var(--muted)}
+  .msg{font-size:14px;color:var(--winter);min-height:1.2em}
+  .mine-h{font-family:var(--serif);font-size:19px;margin:18px 0 8px}
+  .mrow{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  .mrow span{color:var(--muted);font-size:13px}
+  .cancel{font-family:inherit;border:1px solid #cdbd9f;background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+
+  .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .brow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+  .bh{display:flex;justify-content:space-between;gap:8px}
+  .bh span{color:var(--muted)}
+  .bn{color:var(--muted);font-size:13px;margin-top:2px}
+  .modeNote{background:var(--cream);border-radius:10px;padding:8px 12px}
+  .cta{background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:8px 18px;border-radius:999px}
+  .hero-res{display:inline-block;margin-top:22px;margin-right:10px;padding:14px 30px;border-radius:999px;background:var(--winter);color:#fff;text-decoration:none;font-weight:700;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  /* 이벤트 */
+  .event{margin-top:24px;background:var(--basalt);color:#fff;border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:820px){.event{grid-template-columns:1fr}}
+  .event h3{font-family:var(--serif);font-size:26px;margin-bottom:6px}
+  .event ol{margin-left:20px;font-size:15px}
+  .event li{margin:3px 0}
+  .event .fine{font-size:13px;opacity:.8;margin-top:10px}
+
+  /* FAQ */
+  details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:10px}
+  summary{cursor:pointer;font-weight:700}
+  details p{margin-top:8px;font-size:15px;color:var(--muted)}
+
+  footer{margin-top:64px;background:var(--basalt);color:#e9dfcf;padding:34px 0 46px;font-size:13px}
+  footer b{font-family:var(--serif);font-size:20px;color:#fff;display:block;margin-bottom:6px}
+  footer p{margin-top:6px;max-width:760px}
+</style>
+</head>
+<body>
+
+<div class="demo">가상 브랜드의 웹사이트 시안입니다. 실제 운영, 예약 접수, 결제는 하지 않습니다. 장소와 날짜는 확정 전 가안입니다.</div>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span id="navMark"></span><b>하나절</b></a>
+    <ul>
+      <li><a class="l" href="#schedule">팝업 일정</a></li>
+      <li><a class="l" href="#experience">체험 안내</a></li>
+      <li><a class="l" href="#visit">방문 순서</a></li>
+      
+      <li><a class="l" href="#event">이벤트</a></li>
+      <li><a class="l" href="#faq">질문</a></li>
+      <li><a class="cta" href="예약하기.html">예약하기</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="이미지/표지.png" alt="벚꽃과 억새가 있는 길을 걷는 뒷모습">
+  <div class="wrap in">
+    <small>제주 계절 체험 팝업</small>
+    <h1>이 계절엔,<br>이것 하나.</h1>
+    <p class="lead">하나절은 제주의 계절마다 한 번, 그 계절에 가장 어울리는 지역에서 열리는 체험 팝업입니다. 계절마다 딱 하나만 해 보세요.</p>
+    <div><a class="hero-res" href="예약하기.html">지금 예약하기 · 1인 10,000원</a></div>
+    <div class="next">
+      <span class="tag">다음 팝업 (가안)</span>
+      <h3 id="nextTitle"></h3>
+      <p id="nextInfo"></p>
+      <a class="btn" href="#experience">체험 보기</a><a class="btn ghost" href="#schedule">전체 일정</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="eyebrow">ABOUT</div>
+    <h2>하나절은 이런 곳이에요</h2>
+    <p class="sub">하나(딱 하나) + 절(節, 계절). 많이 보게 하기보다, 한 가지를 제대로 하고 오래 기억하게 하는 팝업입니다.</p>
+    <div class="intro3">
+      <div><b>하나만 권해요</b>한 계절에 체험 하나. 여러 개를 서두르지 않아요.</div>
+      <div><b>서두르지 않아요</b>걷고, 앉고, 머무는 시간을 넉넉하게 드려요.</div>
+      <div><b>안전이 먼저예요</b>위험하면 운영을 줄이거나 멈춰요.</div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="eyebrow">SCHEDULE</div>
+    <h2>팝업 일정</h2>
+    <p class="sub">계절마다 한 번, 약 2주 동안 서로 다른 지역에서 열립니다. 아래 정보는 가안이며 개화·개장 소식과 공식 안내를 확인한 뒤 확정합니다.</p>
+    <div class="schedule">
+      <div class="cards" id="cards">
+        <button class="pcard" style="--c:#E3A0B0" data-k="spring"><img src="이미지/봄.png" alt="" style="object-position:center 70%"><div class="t"></div></button>
+        <button class="pcard" style="--c:#3FA7B0" data-k="summer"><img src="이미지/여름.png" alt="" style="object-position:center 75%"><div class="t"></div></button>
+        <button class="pcard" style="--c:#C9922E" data-k="autumn"><img src="이미지/가을.png" alt="" style="object-position:center 80%"><div class="t"></div></button>
+        <button class="pcard" style="--c:#B83A3A" data-k="winter"><img src="이미지/겨울.png" alt="" style="object-position:center 75%"><div class="t"></div></button>
+      </div>
+      <div class="mapbox">
+        <svg viewBox="0 0 100 64" role="img" aria-label="제주 지도 느낌의 그림, 팝업 지역 네 곳 표시">
+          <path d="M8 36 C10 22,28 12,50 12 C72 12,92 22,94 34 C96 46,78 54,50 54 C24 54,6 48,8 36 Z" fill="#efe3cb" stroke="#4A3322" stroke-width=".8"/>
+          <g id="dots"></g>
+        </svg>
+        <p class="cap">지도는 위치의 느낌만 보여 주는 그림이며 정확한 위치와 거리가 아닙니다. 서쪽, 동북, 동남, 남쪽으로 나눠 제주를 한 바퀴 돌 수 있게 했어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow">EXPERIENCE</div>
+    <h2>체험 안내</h2>
+    <p class="sub">계절마다 체험은 하나입니다. 1회 약 40~80분(계절마다 다름), 한 번에 10~12명 안팎의 소규모로 진행합니다. (가안)</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="exp" id="exp">
+      <div class="pic">
+        <img data-k="spring" src="이미지/봄.png" alt="봄 체험 장면" style="object-position:center 70%">
+        <img data-k="summer" src="이미지/여름.png" alt="여름 체험 장면" style="object-position:center 75%">
+        <img data-k="autumn" src="이미지/가을.png" alt="가을 체험 장면" style="object-position:center 80%">
+        <img data-k="winter" src="이미지/겨울.png" alt="겨울 체험 장면" style="object-position:center 75%">
+        <span class="badge" id="badge"></span>
+      </div>
+      <div class="body" id="expBody"></div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="eyebrow">VISIT</div>
+    <h2>방문 순서</h2>
+    <p class="sub">모든 계절이 같은 순서입니다. 한 방향으로만 흐르게 해서 붐비지 않아요.</p>
+    <div class="steps">
+      <div><b>접수</b>예약 확인, 패스포트 카드 받기, 안전 안내</div>
+      <div><b>계절 방</b>그 계절의 이미지와 소리로 마음 준비</div>
+      <div><b>체험</b>정해진 구간에서 하나의 체험</div>
+      <div><b>스탬프</b>체험 구간의 스탬프 지점에서 도장</div>
+      <div><b>사진</b>안전한 곳에서 한 장, 함께 갈 사람에게 공유</div>
+      <div><b>이벤트·키트</b>추첨 안내를 듣고 계절 키트 받기</div>
+    </div>
+  </section>
+
+  <section id="event">
+    <div class="eyebrow">EVENT</div>
+    <h2>공유 추첨 이벤트</h2>
+    <div class="event">
+      <div>
+        <h3>함께 갈 사람에게 공유하면, 계절음식 식사권을</h3>
+        <p>카드뉴스나 체험 사진을 <b>전체공개</b>로 공유해 주세요. 공유한 분 중에서 무작위로 추첨합니다.</p>
+        <p class="fine">식당, 금액, 당첨 인원, 기간은 지급하기 전에 그 계절에 맞춰 정합니다. 현재는 기획 단계의 가상 이벤트입니다.</p>
+      </div>
+      <div>
+        <ol>
+          <li>전체공개로 공유한 계정 중 <b>무작위 추첨</b></li>
+          <li>당첨 계정에 <b>DM</b>으로 안내</li>
+          <li><b>개인정보 동의</b>를 받은 뒤에만 진행</li>
+          <li>지급 전에 그 계절 식당을 정해 협의하고, 최대 2인 식사 금액을 산정해 <b>결재</b>를 받음</li>
+          <li>당첨자와 소통해 <b>여행 일정에 맞게</b> 상품권 또는 예약 내역으로 지급</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="eyebrow">FAQ</div>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>취소하면 환불되나요?</summary><p>이용 3일 전까지 전액, 1~2일 전 50%, 당일·불참은 환불되지 않습니다. 날씨나 안전 문제로 운영이 중단되면 전액 환불합니다. (가안, 시연용)</p></details>
+    <details><summary>비가 오면 어떻게 되나요?</summary><p>약한 비는 우비를 드리고 진행하는 계절도 있고, 강한 비나 바람이면 부스 안 프로그램으로 바꾸거나 운영을 멈춥니다. 변경은 이 웹사이트에 먼저 알립니다.</p></details>
+    <details><summary>혼자 가도 되나요?</summary><p>네. 소규모로 진행해서 혼자 오셔도 편합니다. 함께 갈 사람과 사진을 공유해 보세요.</p></details>
+    <details><summary>걷기 힘든 사람은요?</summary><p>건강이 좋지 않거나 몸이 힘들면 쉬어도 됩니다. 휠체어·유모차 이용 가능 여부와 대체 프로그램은 장소를 확정한 뒤 안내합니다. (확인 필요)</p></details>
+    <details><summary>참가비는 얼마인가요?</summary><p>온라인으로 미리 예약하고 미리 결제(선결제)하면 1인 10,000원입니다. 현장에서 자리가 있을 때 접수하면 1명은 12,000원, 2명 이상은 1인 10,000원입니다. 계절 키트와 따뜻한 차가 포함됩니다. (가안, 시연용 가격)</p></details>
+    <details><summary>한라산도 가나요?</summary><p>아니요. 하나절 체험에는 한라산 등반이 없습니다. 한라산 탐방을 계획한다면 당일 통제 정보를 한라산국립공원 공식 안내에서 꼭 확인하세요.</p></details>
+    <details><summary>개인정보는 어떻게 쓰나요?</summary><p>이 시안 사이트는 개인정보를 받지 않습니다. 이벤트 당첨자에게는 DM으로 먼저 안내하고, 동의를 받은 뒤에만 필요한 정보를 받는 방식으로 기획했습니다.</p></details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>하나절</b>
+    이 계절엔, 이것 하나.
+    <p>하나절은 DDA 기업 과제를 위해 만든 <b style="display:inline;font-size:inherit;color:#fff">가상 브랜드</b>입니다. 실제 장소, 상표, 예약, 결제, 이벤트는 없습니다.</p>
+    <p>꽃 피는 시기, 해수욕장 개장, 오름 출입, 한라산 통제 등 모든 정보는 해마다 달라집니다. 방문 전 제주도·관광공사·국립공원 등 공식 안내를 확인하세요. 이 사이트의 지역과 날짜는 공식 확인 전 가안입니다.</p>
+    <p>이미지는 생성형 AI로 만든 이미지입니다.</p>
+  </div>
+</footer>
+
+<script>
+  const COL={spring:'#E3A0B0',summer:'#3FA7B0',autumn:'#C9922E',winter:'#B83A3A'};
+  const Q={spring:'M50 50 L50 10 A40 40 0 0 0 10 50 Z',summer:'M50 50 L50 10 A40 40 0 0 1 90 50 Z',autumn:'M50 50 L90 50 A40 40 0 0 1 50 90 Z',winter:'M50 50 L50 90 A40 40 0 0 1 10 50 Z'};
+  const mark=(s)=>'<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+Object.keys(Q).map(k=>`<path d="${Q[k]}" fill="${k===s?COL[k]:'none'}" stroke="#4A3322" stroke-width="5" stroke-linejoin="round"/>`).join('')+'</svg>';
+  document.getElementById('navMark').innerHTML=mark('spring');
+
+  // 모든 내용은 가안입니다. 바꿀 때는 이 부분만 고치면 됩니다.
+  const DATA={
+    spring:{name:'봄',verb:'걷다',title:'꽃길 걷기',place:'서귀포 가시리·녹산로 일대',when:'3월 말~4월 초 (개화 소식에 맞춰 확정)',img:'이미지/봄.png',pos:'center 70%',map:[71,44],
+      one:'서두르지 않고 꽃길을 걷는다.',time:'약 80분',
+      flow:['안전 안내와 패스포트 카드 받기','천천히 걷는 법 안내 (숨 쉬기, 주변 둘러보기)','지도를 보며 걸어 스탬프 3곳 찍기','출발한 곳으로 돌아와 인원 확인, 사진 한 장 남기기'],
+      bring:['편한 신발','물','가벼운 겉옷 (꽃가루가 걱정되면 마스크)'],
+      safe:['도로 위와 도로변에서는 사진을 찍지 않아요.','차가 다니는 길은 코스에서 뺍니다. 걸을 때는 한 줄로.'],
+      rain:'약한 비는 우비를 드리고 진행해요. 강하면 부스 안 프로그램으로 바꿔요.'},
+    summer:{name:'여름',verb:'잠기다',title:'발끝 바다',place:'협재·금능 해변 인근',when:'해수욕장 개장 기간 중 (공식 일정 확인 후 확정)',img:'이미지/여름.png',pos:'center 75%',map:[20,38],
+      one:'넓고 시원한 바다를 보며 쉰다.',time:'약 80분',
+      flow:['안전 교육: 깃발 색, 안전요원 위치, 들어가도 되는 범위','구명조끼 착용','해변에 앉아 발끝부터 천천히 담그기','넓고 시원한 바다를 보며 쉬기','발 말리고 스탬프, 사진 한 장 남기기'],
+      bring:['수건','선크림','물','갈아입을 옷','젖어도 되는 신발'],
+      safe:['안전요원이 있는 지정 구역에서만 진행해요. 깃발을 꼭 확인해요.','수영이나 깊은 곳으로 가지 않아요.','파도가 높거나 위험 안내가 있으면 체험을 멈춰요.'],
+      rain:'천둥, 번개, 높은 파도가 있으면 중단하고 부스 안에서 바다 소리 듣기로 바꿔요.'},
+    autumn:{name:'가을',verb:'올라가다',title:'해 지기 전 억새',place:'구좌 용눈이오름 인근',when:'10월 말~11월 초 (억새 시기에 맞춰 확정)',img:'이미지/가을.png',pos:'center 80%',map:[80,34],
+      one:'억새가 빛나는 시간에 올라가고, 해 지기 전에 내려온다.',time:'약 70분',
+      flow:['안전 안내: 그날의 마지막 하산 시각 크게 알리기','완만한 정해진 길을 천천히 오르기','억새 앞에서 10분 머물기, 스탬프','한 줄로 내려오며 중간 인원 확인','출발 지점에서 인원 점검'],
+      bring:['편한 운동화','바람막이','물','모자'],
+      safe:['정해진 길로만 걸어요. 길 밖에 나가거나 억새를 꺾지 않아요.','일몰 뒤에는 운영하지 않아요. 마지막 출발 시각은 그날 일몰에서 거꾸로 정해요.','바람이 세면 멈춰요.'],
+      rain:'비나 강풍이면 중단하고 부스 안 프로그램으로 바꿔요.'},
+    winter:{name:'겨울',verb:'머물다',title:'동백 곁에서',place:'서귀포 위미 일대',when:'1월 중순~2월 초 (동백 절정 시기에 맞춰 확정)',img:'이미지/겨울.png',pos:'center 75%',map:[55,50],
+      one:'걷지 않고, 동백 곁에서 잠시 쉬어 간다.',time:'약 40분',
+      flow:['부스 안에서 담요와 따뜻한 차 받기, 안전 안내','가까운 정원 가장자리까지 짧게 걷기','동백 곁에서 잠시 쉬기 (약 10분)','스탬프 찍고 부스로 돌아오기','따뜻한 차 한 잔과 사진 한 장'],
+      bring:['따뜻한 옷, 목도리, 장갑','미끄럽지 않은 신발'],
+      safe:['한라산 등반이나 눈 덮인 산길은 하지 않아요.','강풍, 눈, 빙판이면 실내 프로그램으로 바꾸거나 멈춰요.','몸이 차가워지면 바로 부스로 돌아와요. 뜨거운 음료는 화상에 주의해요.'],
+      rain:'비, 눈, 강풍이면 실내에서 동백 차 마시기로 바꿔요.'}
+  };
+  const ORDER=['spring','summer','autumn','winter'];
+
+  // 다음 팝업 (오늘 기준 가장 가까운 계절: 겨울, 가안)
+  const NEXT='winter';
+  document.getElementById('nextTitle').textContent=`하나절 ${DATA[NEXT].name} 팝업 · ${DATA[NEXT].title}`;
+  document.getElementById('nextInfo').textContent=`${DATA[NEXT].place} · ${DATA[NEXT].when}`;
+  document.querySelector('.next .tag').style.background=COL[NEXT];
+
+  // 일정 카드와 지도
+  const cards=document.getElementById('cards'), dots=document.getElementById('dots');
+  ORDER.forEach(k=>{
+    const d=DATA[k];
+    cards.querySelector(`.pcard[data-k="${k}"] .t`).innerHTML=`<div class="s">${d.name} · ${d.verb}</div><h3>${d.title}</h3><p>${d.place}<br>${d.when}</p>`;
+    dots.insertAdjacentHTML('beforeend',
+      `<g><circle cx="${d.map[0]}" cy="${d.map[1]}" r="3.4" fill="${COL[k]}" stroke="#4A3322" stroke-width=".7"/><text x="${d.map[0]}" y="${d.map[1]-5.2}" text-anchor="middle" font-size="4.2" font-weight="700" fill="#4A3322" font-family="Noto Sans KR, sans-serif">${d.name}</text></g>`);
+  });
+  cards.addEventListener('click',e=>{const b=e.target.closest('.pcard'); if(b){show(b.dataset.k); document.getElementById('experience').scrollIntoView();}});
+
+  // 체험 탭
+  const tabs=document.getElementById('tabs'), exp=document.getElementById('exp');
+  ORDER.forEach(k=>{
+    tabs.insertAdjacentHTML('beforeend',`<button class="tab" role="tab" data-k="${k}" style="--c:${COL[k]}">${DATA[k].name} · ${DATA[k].verb}</button>`);
+  });
+  tabs.addEventListener('click',e=>{const b=e.target.closest('.tab'); if(b) show(b.dataset.k);});
+  function li(a){return a.map(x=>`<li>${x}</li>`).join('');}
+  function show(k){
+    const d=DATA[k];
+    tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));
+    exp.style.setProperty('--c',COL[k]);
+    exp.querySelectorAll('.pic img').forEach(i=>i.style.display=i.dataset.k===k?'block':'none');
+    document.getElementById('badge').textContent=`${d.name} · ${d.verb}`;
+    document.getElementById('expBody').innerHTML=`
+        <h3>${d.title}</h3>
+        <p class="one">${d.one}</p>
+        <div class="facts"><span>${d.time}</span><span>${d.place}</span><span>${d.when}</span></div>
+        <h4>진행 순서</h4><ol>${li(d.flow)}</ol>
+        <h4>준비물</h4><ul>${li(d.bring)}</ul>
+        <div class="safebox"><b>안전 안내</b><ul>${li(d.safe)}</ul></div>
+        <h4>날씨가 나쁘면</h4><p style="font-size:15px">${d.rain}</p><p style="margin-top:14px"><a class="btn" href="예약하기.html#${k}">이 계절 예약하기 · 1인 10,000원</a></p>`;
+  }
+  show('spring');
+
+</script>
+</body>
+</html>

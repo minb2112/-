@@ -1,0 +1,5 @@
+.claude/
+서버_실행.ps1
+*.zip
+Thumbs.db
+.DS_Store

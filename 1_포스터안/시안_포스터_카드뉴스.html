@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이 계절엔, 이것 하나. - 포스터·카드뉴스 시안</title>
+<style>
+  :root{
+    --ink:#4a3322;
+    --cream:#fbf3e4;
+    --line:#e6d9c3;
+    --font:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    --serif:"Noto Serif KR","Nanum Myeongjo","Batang",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:#f4ede0;color:var(--ink);line-height:1.5}
+  header{max-width:1100px;margin:0 auto;padding:40px 24px 16px}
+  header h1{font-family:var(--serif);font-size:30px;letter-spacing:-.02em}
+  header p{margin-top:8px;font-size:15px;color:#7a6650}
+  .howto{margin-top:16px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:14px;color:#6b5a46}
+  nav{max-width:1100px;margin:0 auto;padding:8px 24px 0;display:flex;gap:10px}
+  nav a{font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:#fff}
+  section{max-width:1100px;margin:0 auto;padding:32px 24px 8px}
+  section h2{font-size:20px;margin-bottom:6px}
+  section .desc{font-size:14px;color:#7a6650;margin-bottom:18px}
+  .grid-poster{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+  .poster .safety,.card .safety{word-break:keep-all;text-wrap:balance}
+  .poster .safety::before{content:"";display:block;width:8cqw;height:.7cqw;background:#fff;opacity:.85;margin-bottom:2.5cqw;border-radius:2px}
+  .poster .top::before{content:"";display:block;width:10cqw;height:.8cqw;background:currentColor;opacity:.6;margin-bottom:3cqw;border-radius:2px}
+  .grid-card{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+  .label{font-size:13px;color:#8a7760;margin-top:8px}
+
+  /* ===== 포스터 (3:4) ===== */
+  .poster{container-type:inline-size;position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#222;box-shadow:0 6px 20px rgba(60,40,20,.18)}
+  .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .poster .top{position:absolute;left:0;right:0;top:0;padding:9cqw 8cqw 0;color:var(--ink)}
+  .poster .season{font-size:3cqw;letter-spacing:.25em;font-weight:600;opacity:.75}
+  .poster h3{font-family:var(--serif);font-size:12cqw;line-height:1.15;margin-top:2.5cqw;font-weight:700;letter-spacing:-.03em}
+  .poster .sub{font-size:4.2cqw;margin-top:3cqw;opacity:.9}
+  .poster .bottom{position:absolute;left:0;right:0;bottom:0;padding:16cqw 8cqw 5cqw;color:#fff;background:linear-gradient(to top,rgba(25,16,10,.8),rgba(25,16,10,0))}
+  .poster .safety{font-size:4.2cqw;font-weight:600;line-height:1.45}
+  .poster .brand{display:flex;justify-content:space-between;align-items:center;margin-top:3.5cqw;padding-top:2.5cqw;border-top:1px solid rgba(255,255,255,.35);font-size:3.2cqw;opacity:.95}
+  .poster .note{font-size:2.7cqw;margin-top:1.8cqw;opacity:.78}
+  .poster .bottom{padding-top:22cqw}
+  .poster.summer .top{color:#12394f}
+
+  /* ===== 카드뉴스 (4:5) ===== */
+  .card{container-type:inline-size;position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#222;box-shadow:0 6px 20px rgba(60,40,20,.18)}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card .top{position:absolute;left:0;right:0;top:0;padding:8cqw 8cqw 0;color:var(--ink)}
+  .card .chip{display:inline-block;font-size:3.2cqw;padding:1.2cqw 3.5cqw;border-radius:999px;background:rgba(255,255,255,.75);font-weight:600}
+  .card h3{font-family:var(--serif);font-size:10.5cqw;line-height:1.2;margin-top:4cqw;font-weight:700;letter-spacing:-.03em}
+  .card .sub{font-size:4cqw;margin-top:3cqw;opacity:.92}
+  .card .bottom{position:absolute;left:0;right:0;bottom:0;padding:14cqw 8cqw 6cqw;color:#fff;background:linear-gradient(to top,rgba(25,16,10,.82),rgba(25,16,10,0))}
+  .card .safety{font-size:3.8cqw;font-weight:600;line-height:1.45}
+  .card .small{font-size:2.8cqw;margin-top:2cqw;opacity:.8}
+  .card.cover .top{background:linear-gradient(to bottom,rgba(255,248,235,.95) 0%,rgba(255,248,235,.9) 65%,rgba(255,248,235,0) 100%);padding-bottom:20cqw}
+  .card.cover h3{font-size:12cqw}
+  .card.cover .cover-bottom{padding-top:20cqw;background:linear-gradient(to top,rgba(25,16,10,.88) 55%,rgba(25,16,10,0))}
+  .card .seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
+  .card .seasons div{background:rgba(255,255,255,.92);color:var(--ink);border-radius:2cqw;padding:2cqw 1cqw;text-align:center;line-height:1.3}
+  .card .seasons b{display:block;font-size:4.2cqw}
+  .card .seasons span{display:block;font-size:3.2cqw;margin-top:.5cqw}
+  .card .event{margin-top:3.5cqw;font-size:3.6cqw;line-height:1.5;text-align:center}
+  .card .event b{color:#ffd98a}
+  .card.cover .sub{font-weight:600;opacity:1}
+  .card h3,.poster h3{word-break:keep-all}
+  .card.end h3{font-size:9.5cqw}
+  .card.end .top{background:linear-gradient(to bottom,rgba(255,244,230,.55),rgba(255,244,230,0));padding-bottom:12cqw}
+  .card.summer .top{color:#12394f}
+  .card .page{position:absolute;right:5cqw;top:5cqw;font-size:3cqw;color:#fff;background:rgba(40,28,18,.55);padding:.8cqw 2.6cqw;border-radius:999px}
+  .card.cover .page,.card.end .page{display:none}
+
+  footer{max-width:1100px;margin:0 auto;padding:28px 24px 60px;font-size:13px;color:#8a7760}
+
+  @media print{
+    body{background:#fff}
+    header .howto,nav{display:none}
+    .poster,.card{break-inside:avoid;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>이 계절엔, 이것 하나.</h1>
+  <p>제주의 자연을 계절에 맞게 즐기는 방법 · 포스터 4장 + SNS 카드뉴스 6장 시안</p>
+  <div class="howto">
+    <b>저장하는 방법</b> · 이 화면에서 원하는 장면을 Windows 캡처 도구(<b>Win + Shift + S</b>)로 잘라 저장하거나, 인쇄(Ctrl + P)에서 <b>PDF로 저장</b>을 고르면 한 번에 저장할 수 있어요.
+  </div>
+</header>
+
+<nav>
+  <a href="#poster">포스터 4장</a>
+  <a href="#card">카드뉴스 6장</a>
+</nav>
+
+<section id="poster">
+  <h2>포스터 시리즈</h2>
+  <p class="desc">계절마다 딱 하나의 행동만 제안합니다. 모든 이미지는 생성형 AI로 제작했고, 인물은 뒷모습으로 통일했어요.</p>
+  <div class="grid-poster">
+
+    <div>
+      <article class="poster spring">
+        <img src="이미지/봄.png" alt="꽃길을 걷는 뒷모습">
+        <div class="top">
+          <p class="season">SPRING · 봄</p>
+          <h3>봄엔,<br>걷자.</h3>
+          <p class="sub">꽃길 끝까지, 서두르지 말고.</p>
+        </div>
+        <div class="bottom">
+          <p class="safety">꽃길 사진은 도로 밖 안전한 곳에서 찍어요.</p>
+          <div class="brand"><span>이 계절엔, 이것 하나.</span><span>AI 생성 이미지</span></div>
+          <p class="note">꽃 피는 시기는 해마다 달라요. 방문 전 개화 소식을 확인하세요.</p>
+        </div>
+      </article>
+      <p class="label">봄 · 걷다</p>
+    </div>
+
+    <div>
+      <article class="poster summer">
+        <img src="이미지/여름.png" alt="바닷가에 앉아 발을 담근 뒷모습">
+        <div class="top">
+          <p class="season">SUMMER · 여름</p>
+          <h3>여름엔,<br>잠기자.</h3>
+          <p class="sub">발끝부터 천천히, 제주 바다에.</p>
+        </div>
+        <div class="bottom">
+          <p class="safety">안전요원이 있는 지정 구역에서, 깃발을 확인하고 들어가요.</p>
+          <div class="brand"><span>이 계절엔, 이것 하나.</span><span>AI 생성 이미지</span></div>
+          <p class="note">해수욕장 운영 기간은 해마다 달라요. 방문 전 공식 안내를 확인하세요.</p>
+        </div>
+      </article>
+      <p class="label">여름 · 잠기다</p>
+    </div>
+
+    <div>
+      <article class="poster autumn">
+        <img src="이미지/가을.png" alt="억새 언덕 위에 선 뒷모습">
+        <div class="top">
+          <p class="season">AUTUMN · 가을</p>
+          <h3>가을엔,<br>올라가자.</h3>
+          <p class="sub">억새가 가장 빛나는 시간에, 천천히.</p>
+        </div>
+        <div class="bottom">
+          <p class="safety">정해진 길로만 걷고, 해 지기 전에 내려와요.</p>
+          <div class="brand"><span>이 계절엔, 이것 하나.</span><span>AI 생성 이미지</span></div>
+          <p class="note">출입 가능 여부와 시간은 방문 전 공식 안내를 확인하세요.</p>
+        </div>
+      </article>
+      <p class="label">가을 · 올라가다</p>
+    </div>
+
+    <div>
+      <article class="poster winter">
+        <img src="이미지/겨울.png" alt="돌담 옆 동백꽃 곁에 앉은 뒷모습">
+        <div class="top">
+          <p class="season">WINTER · 겨울</p>
+          <h3>겨울엔,<br>머물자.</h3>
+          <p class="sub">붉은 동백 곁에서, 한 시간쯤 가만히.</p>
+        </div>
+        <div class="bottom">
+          <p class="safety">한라산 탐방은 당일 통제 정보를 꼭 확인하세요.</p>
+          <div class="brand"><span>이 계절엔, 이것 하나.</span><span>AI 생성 이미지</span></div>
+          <p class="note">동백 시기와 탐방 통제는 해마다 달라요. 공식 안내를 확인하세요.</p>
+        </div>
+      </article>
+      <p class="label">겨울 · 머물다</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="card">
+  <h2>SNS 카드뉴스</h2>
+  <p class="desc">인스타그램에 올리는 4:5 비율. 표지 → 계절 4장 → 마무리 순서로 넘겨 봅니다.</p>
+  <div class="grid-card">
+
+    <div>
+      <article class="card cover">
+        <img src="이미지/표지.png" alt="벚꽃과 억새가 있는 길을 걷는 뒷모습">
+        <div class="top">
+          <h3>이 계절엔,<br>이것 하나.</h3>
+          <p class="sub">제주의 네 계절, 한 장으로 정리했어요.</p>
+        </div>
+        <div class="bottom cover-bottom">
+          <div class="seasons">
+            <div><b>봄</b><span>걷다</span></div>
+            <div><b>여름</b><span>잠기다</span></div>
+            <div><b>가을</b><span>올라가다</span></div>
+            <div><b>겨울</b><span>머물다</span></div>
+          </div>
+          <p class="event">함께 갈 사람에게 전체공개로 공유하고<br><b>계절음식 식사권 추첨</b>에 참여하세요</p>
+        </div>
+      </article>
+      <p class="label">1 · 표지</p>
+    </div>
+
+    <div>
+      <article class="card spring">
+        <img src="이미지/봄.png" alt="꽃길을 걷는 뒷모습" style="object-position:center 70%">
+        <span class="page">2 / 6</span>
+        <div class="top">
+          <span class="chip">봄 · 걷다</span>
+          <h3>봄엔, 걷자.</h3>
+          <p class="sub">꽃길 끝까지, 서두르지 말고.</p>
+        </div>
+        <div class="bottom">
+          <p class="safety">꽃길 사진은 도로 밖 안전한 곳에서 찍어요.</p>
+        </div>
+      </article>
+      <p class="label">2 · 봄</p>
+    </div>
+
+    <div>
+      <article class="card summer">
+        <img src="이미지/여름.png" alt="바닷가에 앉아 발을 담근 뒷모습" style="object-position:center 75%">
+        <span class="page">3 / 6</span>
+        <div class="top">
+          <span class="chip">여름 · 잠기다</span>
+          <h3>여름엔, 잠기자.</h3>
+          <p class="sub">발끝부터 천천히, 제주 바다에.</p>
+        </div>
+        <div class="bottom">
+          <p class="safety">안전요원이 있는 지정 구역에서, 깃발을 확인하고 들어가요.</p>
+        </div>
+      </article>
+      <p class="label">3 · 여름</p>
+    </div>
+
+    <div>
+      <article class="card autumn">
+        <img src="이미지/가을.png" alt="억새 언덕 위에 선 뒷모습" style="object-position:center 80%">
+        <span class="page">4 / 6</span>
+        <div class="top">
+          <span class="chip">가을 · 올라가다</span>
+          <h3>가을엔, 올라가자.</h3>
+          <p class="sub">억새가 가장 빛나는 시간에, 천천히.</p>
+        </div>
+        <div class="bottom">
+          <p class="safety">정해진 길로만 걷고, 해 지기 전에 내려와요.</p>
+        </div>
+      </article>
+      <p class="label">4 · 가을</p>
+    </div>
+
+    <div>
+      <article class="card winter">
+        <img src="이미지/겨울.png" alt="돌담 옆 동백꽃 곁에 앉은 뒷모습" style="object-position:center 75%">
+        <span class="page">5 / 6</span>
+        <div class="top">
+          <span class="chip">겨울 · 머물다</span>
+          <h3>겨울엔, 머물자.</h3>
+          <p class="sub">붉은 동백 곁에서, 한 시간쯤 가만히.</p>
+        </div>
+        <div class="bottom">
+          <p class="safety">한라산 탐방은 당일 통제 정보를 꼭 확인하세요.</p>
+        </div>
+      </article>
+      <p class="label">5 · 겨울</p>
+    </div>
+
+    <div>
+      <article class="card end">
+        <img src="이미지/마무리.png" alt="석양 바다를 바라보는 뒷모습">
+        <div class="top">
+          <h3>당신의 계절엔,<br>무엇을 하실래요?</h3>
+        </div>
+        <div class="bottom">
+          <p class="safety">함께 갈 사람에게 전체공개로 공유하고, 계절음식 식사권 추첨에 참여하세요.</p>
+          <p class="small">당첨 시 DM으로 안내하며 개인정보 동의 후 진행합니다. 식당·금액·기간은 미정인 가상 이벤트 시안입니다.<br>꽃 피는 시기, 개장·통제 정보는 해마다 달라요. 방문 전 공식 안내를 확인하세요. · AI 생성 이미지</p>
+        </div>
+      </article>
+      <p class="label">6 · 마무리</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  ※ 시안 단계입니다. 이미지는 생성형 AI로 만들었고, 계절별 시기·운영 정보는 공식 자료로 확인한 뒤 확정해야 합니다.
+</footer>
+
+</body>
+</html>
