@@ -142,5 +142,6 @@ visible face, text, letters, watermark, logo, crowd, cliff edge, road with cars,
   document.getElementById('doc').innerHTML=out.join('\n');
 })();
 </script>
+<script>/* 웹(GitHub)에는 설문 결과 문서를 올리지 않으므로, 없으면 링크를 숨김 */if(location.protocol.indexOf("http")===0)document.querySelectorAll("a[href*=\"06_가상설문\"]").forEach(function(a){fetch(a.getAttribute("href"),{method:"HEAD"}).then(function(r){if(!r.ok)a.remove()}).catch(function(){})});</script>
 </body>
 </html>
