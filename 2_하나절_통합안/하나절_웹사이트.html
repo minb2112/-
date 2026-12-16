@@ -138,6 +138,7 @@
   .bn{color:var(--muted);font-size:13px;margin-top:2px}
   .modeNote{background:var(--cream);border-radius:10px;padding:8px 12px}
   .cta{background:var(--ink);color:#fff!important;text-decoration:none;font-weight:700;padding:8px 18px;border-radius:999px}
+  .hero-note{margin-top:10px;font-size:14px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.7)}
   .hero-res{display:inline-block;margin-top:22px;margin-right:10px;padding:14px 30px;border-radius:999px;background:var(--winter);color:#fff;text-decoration:none;font-weight:700;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
   /* 이벤트 */
   .event{margin-top:24px;background:var(--basalt);color:#fff;border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -183,6 +184,7 @@
     <h1>이 계절엔,<br>이것 하나.</h1>
     <p class="lead">하나절은 제주의 계절마다 한 번, 그 계절에 가장 어울리는 지역에서 열리는 체험 팝업입니다. 계절마다 딱 하나만 해 보세요.</p>
     <div><a class="hero-res" href="예약하기.html">지금 예약하기 · 1인 10,000원</a></div>
+    <p class="hero-note">3일 전까지 취소하면 전액 환불 · 자리가 있으면 현장에서 바로 참여도 가능</p>
     <div class="next">
       <span class="tag">다음 팝업 (가안)</span>
       <h3 id="nextTitle"></h3>
@@ -270,12 +272,13 @@
       <div>
         <h3>함께 갈 사람에게 공유하면, 계절음식 식사권을</h3>
         <p>카드뉴스나 체험 사진을 <b>전체공개</b>로 공유해 주세요. 공유한 분 중에서 무작위로 추첨합니다.</p>
+        <p><b>SNS 공유가 부담된다면</b> 팝업 현장에서 스탬프를 받은 패스포트 카드로 <b>현장 응모권</b>을 넣어도 같은 추첨에 참여할 수 있어요. 당첨은 응모권 번호로 웹사이트에 발표합니다.</p>
         <p class="fine">식당, 금액, 당첨 인원, 기간은 지급하기 전에 그 계절에 맞춰 정합니다. 현재는 기획 단계의 가상 이벤트입니다.</p>
       </div>
       <div>
         <ol>
-          <li>전체공개로 공유한 계정 중 <b>무작위 추첨</b></li>
-          <li>당첨 계정에 <b>DM</b>으로 안내</li>
+          <li>전체공개로 공유한 계정과 현장 응모권 중 <b>무작위 추첨</b></li>
+          <li>당첨 계정에 <b>DM</b>으로 안내 (현장 응모는 응모권 번호 발표 후 당첨자가 연락)</li>
           <li><b>개인정보 동의</b>를 받은 뒤에만 진행</li>
           <li>지급 전에 그 계절 식당을 정해 협의하고, 최대 2인 식사 금액을 산정함</li>
           <li>당첨자와 소통해 <b>여행 일정에 맞게</b> 상품권 또는 예약 내역으로 지급</li>
@@ -291,9 +294,11 @@
     <details><summary>비가 오면 어떻게 되나요?</summary><p>약한 비는 우비를 드리고 진행하는 계절도 있고, 강한 비나 바람이면 부스 안 프로그램으로 바꾸거나 운영을 멈춥니다. 변경은 이 웹사이트에 먼저 알립니다.</p></details>
     <details><summary>혼자 가도 되나요?</summary><p>네. 소규모로 진행해서 혼자 오셔도 편합니다. 함께 갈 사람과 사진을 공유해 보세요.</p></details>
     <details><summary>걷기 힘든 사람은요?</summary><p>건강이 좋지 않거나 몸이 힘들면 쉬어도 됩니다. 휠체어·유모차 이용 가능 여부와 대체 프로그램은 장소를 확정한 뒤 안내합니다. (확인 필요)</p></details>
-    <details><summary>참가비는 얼마인가요?</summary><p>온라인으로 미리 예약하고 미리 결제(선결제)하면 1인 10,000원입니다. 현장에서 자리가 있을 때 접수하면 1명은 12,000원, 2명 이상은 1인 10,000원입니다. 계절 키트와 따뜻한 차가 포함됩니다. (가안, 시연용 가격)</p></details>
+    <details><summary>참가비는 얼마인가요?</summary><p>온라인으로 미리 예약하고 미리 결제(선결제)하면 1인 10,000원입니다. 현장에서 자리가 있을 때 접수하면 1명은 12,000원, 2명 이상은 1인 10,000원입니다. 체험과 계절 키트가 포함되고, 여름에는 차가운 감귤 차, 겨울에는 따뜻한 차가 함께 나옵니다. (가안, 시연용 가격)</p></details>
+    <details><summary>차 없이 갈 수 있나요?</summary><p>네. 계절마다 팝업 일정 카드에 가까운 버스 정류장, 걸어서 가는 길, 주차 가능 여부를 함께 안내합니다. 실제 노선과 시간표는 장소를 확정한 뒤 제주 버스 정보로 확인해 올립니다. (확인 필요)</p></details>
+    <details><summary>2주는 너무 짧지 않나요?</summary><p>한 해 네 계절의 장소와 기간을 미리 공개해 두어서, 여행 일정을 짤 때 맞춰 볼 수 있어요. 위쪽 팝업 일정에서 확인하세요.</p></details>
     <details><summary>한라산도 가나요?</summary><p>아니요. 하나절 체험에는 한라산 등반이 없습니다. 한라산 탐방을 계획한다면 당일 통제 정보를 한라산국립공원 공식 안내에서 꼭 확인하세요.</p></details>
-    <details><summary>개인정보는 어떻게 쓰나요?</summary><p>이 시안 사이트는 개인정보를 받지 않습니다. 이벤트 당첨자에게는 DM으로 먼저 안내하고, 동의를 받은 뒤에만 필요한 정보를 받는 방식으로 기획했습니다.</p></details>
+    <details><summary>개인정보는 어떻게 쓰나요?</summary><p>이 시안 사이트는 개인정보를 받지 않습니다. 이벤트 당첨자에게는 DM으로 먼저 안내하고(현장 응모는 응모권 번호로 발표), 동의를 받은 뒤에만 필요한 정보를 받는 방식으로 기획했습니다.</p></details>
   </section>
 
 </main>
