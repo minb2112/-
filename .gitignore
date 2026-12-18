@@ -11,3 +11,9 @@ Thumbs.db
 2_하나절_통합안/*.gs
 docs/
 flow.html
+
+# 안드로이드 앱 서명 키와 비밀번호 (어느 폴더에 있어도 GitHub에 올리지 않음)
+*.jks
+*.keystore
+keystore.properties
+*.apk

@@ -1,0 +1,54 @@
+plugins {
+    id "com.android.application"
+}
+
+// 서명 정보는 코드에 적지 않습니다.
+// 1) GitHub 자동 빌드: 저장소 Secrets 에서 환경 변수로 받음
+// 2) 내 PC 빌드: android/keystore.properties 파일에서 읽음 (.gitignore 로 GitHub 제외)
+def keyProps = new Properties()
+def keyPropsFile = rootProject.file("keystore.properties")
+if (keyPropsFile.exists()) {
+    keyPropsFile.withInputStream { keyProps.load(it) }
+}
+def signValue = { String envName, String propName ->
+    System.getenv(envName) ?: keyProps.getProperty(propName)
+}
+def storePath = signValue("HANAJEOL_KEYSTORE_PATH", "storeFile")
+def hasReleaseKey = storePath != null && file(storePath).exists()
+
+android {
+    namespace "app.hanajeol"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "app.hanajeol"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(storePath)
+                storePassword signValue("HANAJEOL_KEYSTORE_PASSWORD", "storePassword")
+                keyAlias signValue("HANAJEOL_KEY_ALIAS", "keyAlias")
+                keyPassword signValue("HANAJEOL_KEY_PASSWORD", "keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // 서명 키가 없으면 시험용(debug) 키로 서명해서 설치는 할 수 있게 함
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
