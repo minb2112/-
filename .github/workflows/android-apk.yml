@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # Releases 에 APK 를 올리기 위해 필요
 
 jobs:
   build:
@@ -58,3 +58,26 @@ jobs:
           name: hanajeol-apk
           path: android/app/build/outputs/apk/release/*.apk
           retention-days: 30
+
+      - name: QR코드 만들기 (다운로드 주소)
+        run: |
+          sudo apt-get install -y -qq qrencode zbar-tools > /dev/null
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/hanajeol.apk"
+          cp android/app/build/outputs/apk/release/*.apk hanajeol.apk
+          qrencode -s 12 -m 4 -o hanajeol-apk-qr.png "$URL"
+          echo "QR을 다시 읽어 본 결과:"
+          zbarimg -q --raw hanajeol-apk-qr.png | tee qr.txt
+          test "$(cat qr.txt)" = "$URL"
+
+      - name: Releases 에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep -m1 'versionName' android/app/build.gradle | sed 's/[^0-9.]//g')
+          TAG="v$VER"
+          NOTES="하나절 안드로이드 앱 $TAG. hanajeol.apk 를 휴대폰에서 받아 설치하세요. (설치할 때 '출처를 알 수 없는 앱' 허용이 필요할 수 있어요.)"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" hanajeol.apk hanajeol-apk-qr.png --clobber
+          else
+            gh release create "$TAG" hanajeol.apk hanajeol-apk-qr.png --title "하나절 앱 $TAG" --notes "$NOTES" --latest
+          fi
