@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하나절 도우미 시험</title>
+<meta name="claude:search" content="가상 브랜드 하나절의 체험 고르기 도우미와 직접 대화해 보는 시험 페이지입니다. 손님처럼 여행 날짜, 시간, 함께 가는 사람을 말하면 도우미가 되묻고 계절 체험을 추천합니다. 예시 질문 버튼과 처음부터 다시 하기 버튼이 있는 크림색 채팅 화면입니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF3E4,#1f1a16);--ink:light-dark(#4A3322,#f3e9d8);--muted:light-dark(#7a6655,#bfae98);--card:light-dark(#fffdf8,#2b241e);--line:light-dark(#e6d8bf,#4a3e33);--me:light-dark(#4A3322,#e9dcc6);--meink:light-dark(#fff,#2b2118);--fall:#C9922E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{max-width:820px;margin:0 auto;padding:28px 16px 8px;display:flex;gap:16px;align-items:center}
+.logo{flex:none;width:52px;height:52px}
+h1{font:700 30px/1.1 "Noto Serif KR",serif;margin:0}
+header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+main{max-width:820px;margin:0 auto;padding:0 16px 24px}
+#log{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;min-height:46vh;max-height:62vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:light-dark(#f4ead8,#3a3027)}
+.me{align-self:flex-end;background:var(--me);color:var(--meink)}
+.sys{align-self:center;color:var(--muted);font-size:13px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;cursor:pointer;border-radius:999px;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--fall);outline-offset:2px}
+.chips button{font-size:14px}
+form{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;font:16px/1.5 inherit;font-family:inherit;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);resize:none;min-height:52px}
+#send{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.note{color:var(--muted);font-size:13px;margin:0}
+details{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700}
+pre{overflow-x:auto;white-space:pre-wrap;font-size:13px;max-height:320px;overflow-y:auto}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 26V3A23 23 0 0 1 49 26Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 26H49A23 23 0 0 1 26 49Z" fill="#C9922E"/><path d="M3 26H49M26 3V49" stroke="currentColor" stroke-width="2"/></svg>
+  <div>
+    <h1>하나절 도우미 시험</h1>
+    <p>손님이 되어 물어보세요. 도우미는 되묻고, 하나절 데이터 안에서만 체험을 골라 줍니다.</p>
+  </div>
+</header>
+<main>
+  <div id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form id="f">
+    <textarea id="q" rows="2" placeholder="예: 10월 말에 연인이랑 제주 가. 체험 추천해 줘." aria-label="도우미에게 보낼 말"></textarea>
+    <button id="send" type="submit">보내기</button>
+  </form>
+  <div class="bar">
+    <p class="note" id="status">규칙과 데이터를 불러오는 중…</p>
+    <button id="reset" type="button">처음부터 다시</button>
+  </div>
+  <details>
+    <summary>도우미가 읽는 파일 보기</summary>
+    <p class="note">system-prompt.md, hanajeol.json, 콘셉트.md 세 파일을 그대로 넣어 대화합니다. 하나절은 가상 브랜드이며 모든 내용은 가안입니다.</p>
+    <pre id="files"></pre>
+  </details>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const log=$('log'),q=$('q'),send=$('send'),status=$('status');
+const EX=['하나절 체험 추천해 줘.','12월 25일에 친구랑 둘이 가. 2시간 있고 차 있어.','11월 1일 부모님 모시고 넷이 가. 엄마가 무릎이 안 좋아.','강아지 데려가도 돼? 정확히 어디서 해?','동기 8명이랑 10월 30일 오전에 가.','3일 전에 취소하면 환불돼?'];
+let sys='',hist=[],sample=null,busy=false,ctrl=null;
+$('chips').innerHTML=EX.map((t,i)=>'<button type="button" data-i="'+i+'">'+t+'</button>').join('');
+function add(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+function hello(){log.innerHTML='';add('sys','새 대화를 시작했어요. 손님이 되어 말을 걸어 보세요.');}
+function setBusy(b){busy=b;send.disabled=b||!sample;document.querySelectorAll('#chips button').forEach(x=>x.disabled=b||!sample);}
+async function ask(text){
+  text=text.trim(); if(!text||busy||!sample)return;
+  add('me',text); hist.push({role:'user',content:text}); q.value='';
+  const out=add('bot','…'); setBusy(true);
+  ctrl=new AbortController();
+  try{
+    const r=await sample([{role:'user',content:sys+'\n\n위 규칙을 지켜, 아래 대화의 다음 도우미 답만 써. 마크다운 굵게(**)는 쓰지 말고 평범한 글로 써.\n\n'+hist.map(m=>(m.role==='user'?'손님: ':'도우미: ')+m.content).join('\n')}],{cache:false,signal:ctrl.signal,onText:({text})=>{out.textContent=text||'…';log.scrollTop=log.scrollHeight;}});
+    const a=(r.text||'').trim(); out.textContent=a||'(답이 비어 있어요)';
+    hist.push({role:'assistant',content:a});
+  }catch(e){
+    hist.pop();
+    out.className='msg sys';
+    out.textContent=e&&e.code==='rate_limited'?'잠시 쉬었다가 다시 보내 주세요.':(e&&e.code==='not_granted'?'Claude에게 묻는 권한이 허락되지 않았어요.':'답을 받지 못했어요. 다시 보내 주세요.');
+  }
+  setBusy(false); q.focus();
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();ask(q.value);});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(q.value);}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(EX[+b.dataset.i]);});
+$('reset').addEventListener('click',()=>{if(ctrl)ctrl.abort();hist=[];hello();setBusy(false);});
+hello(); setBusy(false);
+// 게시본에서는 콘셉트.md를 concept.md 이름으로 올립니다.
+Promise.all([['system-prompt.md','system-prompt.md'],['hanajeol.json','hanajeol.json'],['concept.md','콘셉트.md']].map(([u,f])=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>({f,t}))))
+  .then(fs=>{
+    sys='[시스템 프롬프트]\n'+fs[0].t+'\n\n[hanajeol.json]\n'+fs[1].t+'\n\n[콘셉트.md]\n'+fs[2].t;
+    $('files').textContent=fs.map(x=>'===== '+x.f+' =====\n'+x.t).join('\n\n');
+    status.textContent='도우미 준비 중…';
+    return window.claude?window.claude.use('sample'):null;
+  })
+  .then(s=>{sample=s;status.textContent=s?'준비됐어요. 첫 질문 때 Claude 사용 허락을 물을 수 있어요.':'이 화면에서는 Claude에게 물을 수 없어요. claude.ai에서 열어 주세요.';setBusy(false);})
+  .catch(()=>{status.textContent='규칙 파일을 불러오지 못했어요.';});
+}
+</script>
+</body>
+</html>
