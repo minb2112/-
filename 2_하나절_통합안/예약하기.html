@@ -128,6 +128,18 @@
   .total b{font-family:var(--serif);font-size:20px}
   .total small{color:var(--muted)}
   .msg{font-size:14px;color:var(--winter);min-height:1.2em}
+
+  /* 가입·로그인 (시연) */
+  .acct{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+  .acct-state{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px}
+  .acct-state b{font-family:var(--serif);font-size:18px}
+  .acct-state button{font-family:inherit;font-size:14px;border:1px solid #d9ccb4;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+  .acct-form{background:none;border:0;padding:0;margin-top:12px;max-width:420px}
+  .acct[hidden],.acct-form[hidden],.acct-form label[hidden]{display:none}
+  .acct-form label small{font-weight:400;color:var(--muted)}
+  .acct-tabs{display:flex;gap:6px}
+  .atab{font-family:inherit;font-size:14px;font-weight:600;border:1.5px solid #d9ccb4;background:#fff;color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+  .atab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   .mine-h{font-family:var(--serif);font-size:19px;margin:18px 0 8px}
   .mrow{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:14px}
   .mrow span{color:var(--muted);font-size:13px}
@@ -187,6 +199,27 @@
       <div><span>현장 접수 (자리가 있을 때)</span><b>1명 12,000원 · 2명 이상 1인 10,000원</b></div>
       <p>체험, 계절 키트, 계절 음료 한 잔 포함 · 3일 전까지 취소하면 전액 환불 · 온라인 예약은 미리 결제(선결제) · 회당 최대 12명 · 한 번에 최대 6명까지 예약</p>
     </div>
+    <div class="acct" id="acct">
+      <div class="acct-state" id="acctState"></div>
+      <form class="acct-form" id="acctForm" onsubmit="return false">
+        <div class="acct-tabs" role="tablist">
+          <button type="button" class="atab" data-m="login" aria-pressed="true">로그인</button>
+          <button type="button" class="atab" data-m="join" aria-pressed="false">가입하기</button>
+        </div>
+        <label>아이디 <small>(영문 소문자·숫자 3~12자)</small>
+          <input id="aId" maxlength="12" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: hana01">
+        </label>
+        <label>비밀번호 <small>(4자 이상)</small>
+          <input id="aPw" type="password" maxlength="40" autocomplete="current-password">
+        </label>
+        <label id="aPw2Wrap" hidden>비밀번호 확인
+          <input id="aPw2" type="password" maxlength="40" autocomplete="new-password">
+        </label>
+        <button class="btn" id="aBtn" type="button">로그인</button>
+        <p class="msg" id="aMsg" role="status"></p>
+        <p class="note">시연용 계정이라 아이디와 비밀번호는 이 기기의 브라우저(앱)에만 저장돼요. 다른 곳에서 쓰는 비밀번호는 넣지 마세요. 로그인하지 않아도 예약할 수 있어요.</p>
+      </form>
+    </div>
     <div class="res">
       <form id="form" onsubmit="return false">
         <label>계절
@@ -218,7 +251,7 @@
           <b>예약 결과가 여기에 보여요</b>
           선택을 마치고 '결제하고 예약 확정'을 눌러 보세요.
         </div>
-        <h3 class="mine-h">내 예약</h3>
+        <h3 class="mine-h" id="mineTitle">내 예약</h3>
         <div id="mine" class="mine"></div>
       </div>
     </div>
@@ -266,10 +299,25 @@
   function dates(k){const s=new Date(START[k]+'T00:00:00');return Array.from({length:14},(_,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);return d;});}
   function loadLocal(){try{return JSON.parse(localStorage.getItem('hanajeol_res')||'[]');}catch(e){return mem;}}
   function saveLocal(a){mem=a;try{localStorage.setItem('hanajeol_res',JSON.stringify(a));}catch(e){}}
-  function myItems(){if(!shared)return loadLocal();const d=allDocs.find(x=>x.id===myId);return d?d.items:[];}
+  // ── 가입·로그인 (시연): 계정과 로그인 상태는 이 기기의 브라우저(앱)에만 저장. 비밀번호는 원래 글자 대신 해시값만 저장 ──
+  const USERS_KEY='hanajeol_users', SESSION_KEY='hanajeol_session';
+  function loadUsers(){try{return JSON.parse(localStorage.getItem(USERS_KEY)||'{}');}catch(e){return {};}}
+  function saveUsers(u){try{localStorage.setItem(USERS_KEY,JSON.stringify(u));}catch(e){}}
+  function currentUser(){try{const id=localStorage.getItem(SESSION_KEY)||'';return id&&loadUsers()[id]?id:null;}catch(e){return null;}}
+  async function hashPw(salt,pw){
+    const text='hanajeol:'+salt+':'+pw;
+    if(window.crypto&&crypto.subtle){
+      const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    let h=5381;for(const c of text)h=((h*33)^c.charCodeAt(0))>>>0;return 'x'+h.toString(16); // 아주 오래된 환경용 대체
+  }
+  // 이 예약이 지금 로그인한 계정(또는 로그인 없이 쓰는 중)의 것인지
+  const isMine=r=>(r.owner||null)===currentUser();
+  function myItems(){if(!shared)return loadLocal().filter(isMine);const d=allDocs.find(x=>x.id===myId);return d?d.items:[];}
   function allItems(){return shared?allDocs.flatMap(x=>x.items):loadLocal();}
   async function saveMine(a){
-    if(!shared){saveLocal(a);return;}
+    if(!shared){saveLocal(loadLocal().filter(r=>!isMine(r)).concat(a));return;}
     const i=allDocs.findIndex(x=>x.id===myId);
     if(i>=0)allDocs[i].items=a;else allDocs.push({id:myId,items:a});
     await db.doc('res/'+myId).set({items:a});
@@ -307,7 +355,66 @@
       ?'공유 모드: 이 페이지를 연 모두의 예약이 함께 반영됩니다. 예약자 이름은 다른 사람에게도 보이니 별명을 써 주세요.'
       :'시연 모드: 예약은 이 기기의 브라우저에만 저장되고 다른 사람과 공유되지 않습니다.';
   }
-  function refresh(){setMode();drawMine();drawSlots();drawBoard();}
+  function drawAccount(){
+    const box=document.getElementById('acct'), st=document.getElementById('acctState'), f=document.getElementById('acctForm');
+    const title=document.getElementById('mineTitle');
+    if(shared){box.hidden=true;title.textContent='내 예약';return;} // 공유 모드는 자체 계정을 씀
+    box.hidden=false;
+    const u=currentUser();
+    if(u){
+      st.innerHTML='<span>로그인됨</span><b>'+esc(u)+'</b><button type="button" id="aOut">로그아웃</button>';
+      f.hidden=true;
+      title.textContent='내 예약 ('+u+')';
+      const nm=document.getElementById('fName');if(!nm.value)nm.value=u.slice(0,12);
+    }else{
+      st.innerHTML='<span>지금은 <b style="font-size:inherit">로그인 없이</b> 쓰는 중이에요. 로그인하면 내 예약을 계정별로 모아 볼 수 있어요.</span>';
+      f.hidden=false;
+      title.textContent='내 예약 (로그인 없이 한 예약)';
+    }
+  }
+  function refresh(){setMode();drawAccount();drawMine();drawSlots();drawBoard();}
+
+  // 가입·로그인 화면 동작
+  let aMode='login';
+  const aMsg=document.getElementById('aMsg'), aBtn=document.getElementById('aBtn');
+  function setAMode(m){
+    aMode=m;aMsg.textContent='';
+    document.querySelectorAll('.atab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
+    document.getElementById('aPw2Wrap').hidden=m!=='join';
+    document.getElementById('aPw').autocomplete=m==='join'?'new-password':'current-password';
+    aBtn.textContent=m==='join'?'가입하기':'로그인';
+  }
+  document.querySelector('.acct-tabs').addEventListener('click',e=>{const b=e.target.closest('.atab');if(b)setAMode(b.dataset.m);});
+  document.getElementById('acctState').addEventListener('click',e=>{
+    if(e.target.id!=='aOut')return;
+    try{localStorage.removeItem(SESSION_KEY);}catch(err){}
+    document.getElementById('fName').value='';
+    refresh();setAMode('login');msgEl.textContent='로그아웃했어요.';
+  });
+  aBtn.addEventListener('click',async()=>{
+    const id=document.getElementById('aId').value.trim().toLowerCase();
+    const pw=document.getElementById('aPw').value, pw2=document.getElementById('aPw2').value;
+    aMsg.textContent='';
+    if(!/^[a-z0-9]{3,12}$/.test(id)){aMsg.textContent='아이디는 영문 소문자와 숫자로 3~12자로 써 주세요.';return;}
+    if(pw.length<4){aMsg.textContent='비밀번호는 4자 이상으로 써 주세요.';return;}
+    const users=loadUsers();
+    if(aMode==='join'){
+      if(users[id]){aMsg.textContent='이미 있는 아이디예요. 다른 아이디를 써 주세요.';return;}
+      if(pw!==pw2){aMsg.textContent='비밀번호 확인이 달라요. 다시 입력해 주세요.';return;}
+      const salt=Math.random().toString(36).slice(2,10);
+      users[id]={salt,hash:await hashPw(salt,pw),created:Date.now()};
+      saveUsers(users);
+    }else{
+      const u=users[id];
+      if(!u||u.hash!==await hashPw(u.salt,pw)){aMsg.textContent='아이디나 비밀번호가 맞지 않아요.';return;}
+    }
+    try{localStorage.setItem(SESSION_KEY,id);}catch(err){}
+    ['aPw','aPw2'].forEach(x=>document.getElementById(x).value='');
+    document.getElementById('aId').value='';
+    pickedTime=null;refresh();
+    msgEl.textContent=aMode==='join'?'가입을 마치고 로그인했어요. 이제 예약하면 내 계정에 모여요.':'로그인했어요.';
+    setAMode('login');
+  });
   fS.addEventListener('change',fillDates);
   fD.addEventListener('change',()=>{pickedTime=null;drawSlots();});
   fP.addEventListener('change',()=>{updateTotal();drawSlots();});
@@ -342,6 +449,7 @@
     const d=new Date(date+'T00:00:00');
     const code='HN-'+date.slice(5).replace('-','')+'-'+pickedTime.replace(':','')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
     const rec={code,season:k,date,label:label(d),time:pickedTime,people:n,name,total:price(n),created:Date.now(),paid:true,pay:document.getElementById('fPay').value};
+    if(!shared&&currentUser())rec.owner=currentUser();
     try{
       const a=myItems().slice();a.push(rec);await saveMine(a);
       if(shared&&await overCapacity(rec)){
@@ -372,7 +480,7 @@
       },()=>{clearTimeout(timer);});
     }catch(e){}
   }
-  fillDates();drawMine();drawBoard();setMode();initShared();
+  fillDates();drawAccount();drawMine();drawBoard();setMode();initShared();
 
   (function(){const h=location.hash.slice(1);if(DATA[h])window.setReserveSeason(h);})();
   addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(DATA[h])window.setReserveSeason(h);});
