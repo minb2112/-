@@ -92,15 +92,26 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(EX[+b.dataset.i]);});
 $('reset').addEventListener('click',()=>{if(ctrl)ctrl.abort();hist=[];hello();setBusy(false);});
 hello(); setBusy(false);
+// 시험 기록 다시 보기: ?replay=local_test.json 처럼 열면 미리 저장한 대화를 대화창에 보여 줍니다(캡처용).
+const rp=new URLSearchParams(location.search).get('replay');
+const replaying=!!(rp&&/^[\w.-]+\.json$/.test(rp));
+if(replaying){
+  fetch(rp,{cache:'no-store'}).then(r=>r.json()).then(d=>{
+    log.innerHTML='';add('sys',(d.title||'시험 기록')+' · 저장해 둔 대화를 다시 보여 줘요');
+    (d.messages||[]).forEach(m=>add(m.role==='user'?'me':'bot',m.text));
+    log.scrollTop=0;
+  }).catch(()=>add('sys','시험 기록을 불러오지 못했어요.'));
+}
 // 게시본에서는 콘셉트.md를 concept.md 이름으로 올립니다.
-Promise.all([['system-prompt.md','system-prompt.md'],['hanajeol.json','hanajeol.json'],['concept.md','콘셉트.md']].map(([u,f])=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>({f,t}))))
+const getText=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text();});
+Promise.all([['system-prompt.md','system-prompt.md'],['hanajeol.json','hanajeol.json'],['concept.md','콘셉트.md']].map(([u,f])=>getText(u).catch(()=>getText(f)).then(t=>({f,t})))) // 내 컴퓨터에서는 원래 이름(콘셉트.md)으로 읽음
   .then(fs=>{
     sys='[시스템 프롬프트]\n'+fs[0].t+'\n\n[hanajeol.json]\n'+fs[1].t+'\n\n[콘셉트.md]\n'+fs[2].t;
     $('files').textContent=fs.map(x=>'===== '+x.f+' =====\n'+x.t).join('\n\n');
     status.textContent='도우미 준비 중…';
     return window.claude?window.claude.use('sample'):null;
   })
-  .then(s=>{sample=s;status.textContent=s?'준비됐어요. 첫 질문 때 Claude 사용 허락을 물을 수 있어요.':'이 화면에서는 Claude에게 물을 수 없어요. claude.ai에서 열어 주세요.';setBusy(false);})
+  .then(s=>{sample=s;status.textContent=replaying&&!s?'시험 기록 다시 보기 화면이에요. 내 컴퓨터에서 하위 에이전트가 도우미 역할로 답한 대화예요.':s?'준비됐어요. 첫 질문 때 Claude 사용 허락을 물을 수 있어요.':'이 화면에서는 Claude에게 물을 수 없어요. claude.ai에서 열어 주세요.';setBusy(false);})
   .catch(()=>{status.textContent='규칙 파일을 불러오지 못했어요.';});
 }
 </script>
