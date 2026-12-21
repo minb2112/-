@@ -134,6 +134,22 @@ def build(lines, segs):
     run(cmd)
 
 
+def export_web(lines, segs):
+    """발표 페이지(pitch)의 '음성과 함께 재생'용: 음성 파일 복사 + 타이밍 데이터"""
+    web = ROOT / "pitch" / "audio"
+    web.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for k, (ln, s) in enumerate(zip(lines, segs), 1):
+        shutil.copyfile(AUDIO / f"{k:02d}.mp3", web / f"{k:02d}.mp3")
+        rows.append({"frame": ln["frame"], "text": ln["text"], "audio": f"audio/{k:02d}.mp3",
+                     "lead": LEAD, "speech": round(s["audio"], 3), "dur": s["dur"]})
+    js = ("// 영상_만들기.py가 만든 파일입니다. 직접 고치지 말고 video/대본.json을 고친 뒤 다시 실행하세요.\n"
+          "window.NARRATION = " + json.dumps({"total": round(sum(s['dur'] for s in segs), 2), "rows": rows},
+                                             ensure_ascii=False, indent=1) + ";\n")
+    (ROOT / "pitch" / "narration.js").write_text(js, encoding="utf-8")
+    print(f"  웹 재생용: pitch/audio/ {len(rows)}개, pitch/narration.js")
+
+
 def main():
     lines = json.loads((VIDEO / "대본.json").read_text(encoding="utf-8"))
     WORK.mkdir(parents=True, exist_ok=True)
@@ -155,6 +171,9 @@ def main():
     print(f"  합계 {total:.2f}초 ({int(total//60)}분 {total%60:.1f}초) / 목표 {TARGET:.0f}초 안쪽")
     if total > TARGET:
         sys.exit("목표 시간을 넘었어요. TTS_RATE를 올리거나 대본을 줄여 주세요.")
+    export_web(lines, segs)
+    if "--web-only" in sys.argv:
+        return
     print("4) 영상 합치기"); build(lines, segs)
     print(f"완료: {OUT}  길이 {duration(OUT):.2f}초")
 
