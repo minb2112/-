@@ -77,7 +77,7 @@
   .phone.empty img{display:none}
   .phone.empty .ph{display:flex}
   /* 누를 곳 표시: 빨간 원이 퍼지듯 깜박임 */
-  .tap{position:absolute;left:var(--x);top:var(--y);width:70px;height:70px;margin:-35px 0 0 -35px;border:5px solid var(--winter);border-radius:50%;background:rgba(184,58,58,.18)}
+  .tap{position:absolute;left:var(--x);top:var(--y);width:70px;height:70px;margin:-35px 0 0 -35px;border:5px solid var(--winter);border-radius:50%;background:rgba(184,58,58,.18);box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(0,0,0,.3)}
   .tap.shown::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:5px solid var(--winter);animation:ping 1.4s ease-out infinite}
   @keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.8);opacity:0}}
   @media (prefers-reduced-motion:reduce){.tap.shown::after{animation:none}}
@@ -160,17 +160,17 @@
     <div class="say step" data-step="2"><b>보이는 것</b>웹과 같은 첫 화면, 이번 계절의 체험 하나</div>
     <img class="miniqr" src="../app_download/hanajeol-apk-qr.png" alt="앱 다운로드 QR코드">
   </div>
-  <div class="phone"><img src="../captures/demo/01_앱_첫화면.jpg" alt="앱 첫 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>01_앱_첫화면.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:62%"></i></div>
+  <div class="phone"><img src="../captures/demo/01_앱_첫화면.jpg" alt="앱 첫 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>01_앱_첫화면.jpg</b></span><i class="tap step" data-step="1" style="--x:45%;--y:60%"></i></div>
 </section>
 
 <section class="slide demo">
   <div class="dleft">
     <div class="tag">시연 ② · 가입 (15초)</div>
     <h2>아이디만으로<br>가입하고 로그인</h2>
-    <div class="say step" data-step="1"><b>누르기</b>예약하기 → '가입하기' → 아이디·비밀번호 → 가입</div>
+    <div class="say step" data-step="1"><b>누르기</b>예약하기 → 가입하기 → 아이디·비밀번호 → 가입</div>
     <div class="say step" data-step="2"><b>보이는 것</b>"hana01 로그인됨". 이메일은 받지 않아요</div>
   </div>
-  <div class="phone"><img src="../captures/demo/02_가입_로그인.jpg" alt="가입하고 로그인한 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>02_가입_로그인.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:55%"></i></div>
+  <div class="phone"><img src="../captures/demo/02_가입_로그인.jpg" alt="가입하고 로그인한 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>02_가입_로그인.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:80%"></i></div>
 </section>
 
 <section class="slide demo">
@@ -180,18 +180,18 @@
     <div class="say step" data-step="1"><b>누르기</b>가을 → 날짜 → 14:00 → 2명 → 예약하기</div>
     <div class="say step" data-step="2"><b>보이는 것</b>20,000원, '내 예약'에 바로 모임</div>
   </div>
-  <div class="phone"><img src="../captures/demo/03_예약_완료.jpg" alt="예약을 마친 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>03_예약_완료.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:60%"></i></div>
+  <div class="phone"><img src="../captures/demo/03_예약_완료.jpg" alt="예약을 마친 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>03_예약_완료.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:19.5%"></i></div>
 </section>
 
 <section class="slide demo">
   <div class="dleft">
     <div class="tag">시연 ④ · AI 도우미 (20초)</div>
     <h2>물어보면, 되묻고<br>골라 주는 AI</h2>
-    <div class="say step" data-step="1"><b>누르기</b>"10월 말, 연인이랑 가요" 입력 → 보내기</div>
-    <div class="say step" data-step="2"><b>보이는 것</b>시간을 되묻고 → 가을 억새 14:00 추천</div>
+    <div class="say step" data-step="1"><b>누르기</b>"10월 마지막 주, 연인이랑 둘이" → 비는 시간 답하기</div>
+    <div class="say step" data-step="2"><b>보이는 것</b>가을 억새 14:00, 두 분 20,000원 추천</div>
     <p class="note step" data-step="3">도우미는 따로 시험 중인 페이지예요. 정해지지 않은 건 지어내지 않아요.</p>
   </div>
-  <div class="phone"><img src="../captures/demo/04_도우미_추천.jpg" alt="도우미가 체험을 추천한 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>04_도우미_추천.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:90%"></i></div>
+  <div class="phone"><img src="../captures/demo/04_도우미_추천.jpg" alt="도우미가 체험을 추천한 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>04_도우미_추천.jpg</b></span><i class="tap step" data-step="1" style="--x:70%;--y:21%"></i></div>
 </section>
 
 <!-- 7 배운 점 + 마무리 (30초) -->

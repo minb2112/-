@@ -461,6 +461,7 @@
       msgEl.textContent='예약을 저장하지 못했어요. 권한이 없거나 연결이 불안정할 수 있어요.';
       busy=false;refresh();return;
     }
+    msgEl.textContent='';
     document.getElementById('result').innerHTML='<b>결제와 예약이 완료되었어요 (시연)</b>'+esc(DATA[k].name)+' · '+esc(DATA[k].title)+'<br>'+esc(DATA[k].place)+'<br>'+esc(rec.label)+' '+esc(rec.time)+' · '+n+'명<br>예약자 '+esc(name)+'<br>결제 완료 '+won(rec.total)+' ('+esc(rec.pay)+', 시연)<br>예약번호 <b style="display:inline;font-size:inherit">'+esc(code)+'</b><br><br><span class="note">가상 브랜드의 시연입니다. 실제 결제와 운영은 없고, 날짜와 시간은 확정 전 가안입니다.'+(shared?' 이 예약은 공유 저장소에 기록되어 다른 사람에게도 보입니다.':' 이 내용은 이 기기의 브라우저에만 저장됩니다.')+'</span>';
     pickedTime=null;busy=false;refresh();
   });
