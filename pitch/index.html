@@ -117,6 +117,9 @@
   #sub{position:fixed;left:0;right:0;bottom:52px;min-height:68px;display:none;align-items:center;justify-content:center;padding:10px 20px;text-align:center;color:#fff;background:#2b2522;font:600 clamp(16px,2.2vw,28px)/1.45 var(--sans);z-index:6}
   body.narr #sub{display:flex}
   .still #sub{display:none!important}
+  .rendering #ui .hint{display:none}
+  .rendering .step,.rendering .step.stagger>*{transition:none!important}
+  .rendering .tap.shown::after{animation:none;transform:scale(var(--ps,1));opacity:var(--po,0)}
   @media print{
     @page{size:1280px 720px;margin:0}
     html,body{overflow:visible;background:none}
@@ -307,6 +310,34 @@
   if(N&&N.rows&&N.rows.length&&!still){
     btn.hidden=false;clock.hidden=false;setClock(0);
     btn.addEventListener('click',()=>{playing?stop():begin();});
+  }
+
+  // ===== 영상 녹화용 (?render): 시간을 정해 그 순간의 화면을 그대로 만들기 =====
+  // video/화면_녹화.py가 0초부터 1/30초씩 __render.seek(t)를 부르고 화면을 찍음
+  if(/render/.test(location.search)&&N){
+    const starts=[];let acc=0;N.rows.forEach(r=>{starts.push(acc);acc+=r.dur;});
+    let cur=-1;
+    document.body.classList.add('narr','rendering');
+    btn.hidden=false;btn.textContent='■ 멈추기';clock.hidden=false;
+    // 화면과 똑같은 움직임을 시간으로 계산: 0.5초 ease로 떠오르며 나타나기, 묶음은 0.12초씩 차례로, 빨간 원은 1.4초마다 퍼짐
+    const bz=(x1,y1,x2,y2)=>x=>{let lo=0,hi=1,u=x;for(let n=0;n<30;n++){u=(lo+hi)/2;const bx=3*(1-u)*(1-u)*u*x1+3*(1-u)*u*u*x2+u*u*u;if(bx<x)lo=u;else hi=u;}return 3*(1-u)*(1-u)*u*y1+3*(1-u)*u*u*y2+u*u*u;};
+    const ease=bz(.25,.1,.25,1), easeOut=bz(0,0,.58,1);
+    const clr=el=>{el.style.opacity='';el.style.transform='';};
+    const pose=(el,p)=>{el.style.opacity=p;el.style.transform=p>=1?'none':`translateY(${18*(1-p)}px)`;};
+    window.__render={total:N.total,setup(){fit();setClock(0);return true;},
+      seek(t){
+        let k=0;while(k+1<starts.length&&starts[k+1]<=t+1e-6)k++;
+        if(k!==cur){cur=k;frameTo(N.rows[k].frame);sub.textContent=N.rows[k].text;}
+        slides[i].querySelectorAll('[data-step]').forEach(el=>{
+          if(!el.classList.contains('shown')){delete el.__ts;clr(el);if(el.classList.contains('stagger'))[...el.children].forEach(clr);return;}
+          if(el.__ts===undefined)el.__ts=starts[cur];
+          const dt=t-el.__ts;
+          if(el.classList.contains('stagger')){[...el.children].forEach((c,n)=>pose(c,ease(Math.min(1,Math.max(0,(dt-0.12*n)/0.5)))));}
+          else pose(el,ease(Math.min(1,Math.max(0,dt/0.5))));
+          if(el.classList.contains('tap')){const ph=easeOut(((Math.max(0,dt))%1.4)/1.4);el.style.setProperty('--ps',1+0.8*ph);el.style.setProperty('--po',0.8*(1-ph));}
+        });
+        setClock(t);return cur;
+      }};
   }
 
   addEventListener('keydown',e=>{
