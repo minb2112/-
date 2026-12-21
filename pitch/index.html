@@ -63,6 +63,24 @@
   .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
   .qr{width:400px;height:400px;background:#fff;border-radius:24px;padding:16px;border:1px solid var(--line);box-shadow:0 14px 36px rgba(74,51,34,.14)}
   .note{font-size:24px;color:var(--muted);margin-top:22px;line-height:1.5}
+  /* 시연 장: 왼쪽 설명, 오른쪽 휴대폰 화면 */
+  .dleft{position:absolute;left:80px;top:64px;width:720px}
+  .say{margin-top:22px;font-size:30px;line-height:1.45;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 24px}
+  .say b{display:block;font-size:20px;letter-spacing:.08em;color:var(--winter);margin-bottom:2px}
+  .say + .say b{color:var(--summer)}
+  .dleft h2{margin-bottom:6px}
+  .miniqr{width:150px;height:150px;background:#fff;border-radius:14px;padding:8px;border:1px solid var(--line);margin-top:22px}
+  .phone{position:absolute;right:110px;top:36px;width:300px;height:648px;border-radius:38px;background:#2b2522;padding:12px;box-shadow:0 18px 40px rgba(74,51,34,.28)}
+  .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:28px;background:#fff}
+  .phone .ph{display:none;position:absolute;inset:12px;border-radius:28px;background:#f3ead9;border:3px dashed #b9a88f;color:var(--muted);font-size:22px;line-height:1.6;text-align:center;align-items:center;justify-content:center;flex-direction:column}
+  .phone .ph b{color:var(--ink);font-size:20px}
+  .phone.empty img{display:none}
+  .phone.empty .ph{display:flex}
+  /* 누를 곳 표시: 빨간 원이 퍼지듯 깜박임 */
+  .tap{position:absolute;left:var(--x);top:var(--y);width:70px;height:70px;margin:-35px 0 0 -35px;border:5px solid var(--winter);border-radius:50%;background:rgba(184,58,58,.18)}
+  .tap.shown::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:5px solid var(--winter);animation:ping 1.4s ease-out infinite}
+  @keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.8);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.tap.shown::after{animation:none}}
 
   /* 7 배운 점 + 마무리 */
   .end .lesson{font-size:36px;line-height:1.55;color:#e6dccb;margin-top:26px;max-width:760px}
@@ -133,51 +151,47 @@
   <div class="foot"><span>하나절</span><span></span></div>
 </section>
 
-<!-- 4 시연 ① 앱 열기 (10초) -->
+<!-- 4~7 시연: 단계마다 캡처 한 장 + 설명 + 누를 곳 표시 (사진은 ../captures/demo/ 에 넣으면 바로 보임) -->
 <section class="slide demo">
-  <div class="tag">시연 ① · 앱 열기</div>
-  <h2>QR 한 번이면 앱으로</h2>
-  <div class="split" style="grid-template-columns:auto 1fr;align-items:center">
-    <img class="qr" src="../app_download/hanajeol-apk-qr.png" alt="하나절 앱 다운로드 QR코드">
-    <div class="steps step stagger" data-step="1">
-      <div><i>1</i>QR을 찍어 앱 받기</div>
-      <div><i>2</i>'하나절' 아이콘 누르기</div>
-      <div><i>3</i>웹과 같은 화면이 앱으로</div>
-    </div>
+  <div class="dleft">
+    <div class="tag">시연 ① · 앱 열기 (10초)</div>
+    <h2>QR 한 번이면<br>앱으로</h2>
+    <div class="say step" data-step="1"><b>누르기</b>휴대폰 카메라로 큐알 → '하나절' 앱 열기</div>
+    <div class="say step" data-step="2"><b>보이는 것</b>웹과 같은 첫 화면, 이번 계절의 체험 하나</div>
+    <img class="miniqr" src="../app_download/hanajeol-apk-qr.png" alt="앱 다운로드 QR코드">
   </div>
-  <div class="foot"><span>하나절</span><span></span></div>
+  <div class="phone"><img src="../captures/demo/01_앱_첫화면.jpg" alt="앱 첫 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>01_앱_첫화면.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:62%"></i></div>
 </section>
 
-<!-- 5 시연 ② 가입·예약 (25초) -->
 <section class="slide demo">
-  <div class="tag">시연 ② · 가입과 예약</div>
-  <h2>가입하고, 예약하고, 모아 본다</h2>
-  <div class="split">
-    <div class="steps step stagger" data-step="1">
-      <div><i>1</i>아이디로 가입</div>
-      <div><i>2</i>가을 · 14:00 · 2명</div>
-      <div><i>3</i>결제 20,000원 (시연)</div>
-      <div><i>4</i>'내 예약'에 모임</div>
-    </div>
-    <div class="shot step" data-step="2"><img src="../captures/04_예약_로그인.jpg" alt="로그인한 뒤 가을 14:00 2명 예약을 마친 화면"></div>
+  <div class="dleft">
+    <div class="tag">시연 ② · 가입 (15초)</div>
+    <h2>아이디만으로<br>가입하고 로그인</h2>
+    <div class="say step" data-step="1"><b>누르기</b>예약하기 → '가입하기' → 아이디·비밀번호 → 가입</div>
+    <div class="say step" data-step="2"><b>보이는 것</b>"hana01 로그인됨". 이메일은 받지 않아요</div>
   </div>
-  <div class="foot"><span>하나절</span><span></span></div>
+  <div class="phone"><img src="../captures/demo/02_가입_로그인.jpg" alt="가입하고 로그인한 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>02_가입_로그인.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:55%"></i></div>
 </section>
 
-<!-- 6 시연 ③ AI 도우미 (30초) -->
 <section class="slide demo">
-  <div class="tag">시연 ③ · AI 도우미</div>
-  <h2>물어보면, 되묻고 골라 주는 AI</h2>
-  <div class="split">
-    <div class="steps step stagger" data-step="1">
-      <div><i>1</i>"10월 말, 연인이랑 가요"</div>
-      <div><i>2</i>몇 시가 비는지 되묻기</div>
-      <div><i>3</i>가을 억새 14:00 추천</div>
-    </div>
-    <div class="shot step" data-step="2" style="height:330px"><img src="../captures/03_배포주소_대화결과.jpg" alt="도우미가 가을 해 지기 전 억새 14:00 회차를 추천한 대화 화면"></div>
+  <div class="dleft">
+    <div class="tag">시연 ③ · 예약 (15초)</div>
+    <h2>가을 14시, 2명<br>바로 예약</h2>
+    <div class="say step" data-step="1"><b>누르기</b>가을 → 날짜 → 14:00 → 2명 → 예약하기</div>
+    <div class="say step" data-step="2"><b>보이는 것</b>20,000원, '내 예약'에 바로 모임</div>
   </div>
-  <p class="note step" data-step="3">도우미는 따로 시험 중인 페이지에서 동작합니다. 하나절 데이터 안에서만 고르고, 정해지지 않은 건 지어내지 않습니다.</p>
-  <div class="foot"><span>하나절</span><span></span></div>
+  <div class="phone"><img src="../captures/demo/03_예약_완료.jpg" alt="예약을 마친 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>03_예약_완료.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:60%"></i></div>
+</section>
+
+<section class="slide demo">
+  <div class="dleft">
+    <div class="tag">시연 ④ · AI 도우미 (20초)</div>
+    <h2>물어보면, 되묻고<br>골라 주는 AI</h2>
+    <div class="say step" data-step="1"><b>누르기</b>"10월 말, 연인이랑 가요" 입력 → 보내기</div>
+    <div class="say step" data-step="2"><b>보이는 것</b>시간을 되묻고 → 가을 억새 14:00 추천</div>
+    <p class="note step" data-step="3">도우미는 따로 시험 중인 페이지예요. 정해지지 않은 건 지어내지 않아요.</p>
+  </div>
+  <div class="phone"><img src="../captures/demo/04_도우미_추천.jpg" alt="도우미가 체험을 추천한 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>04_도우미_추천.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:90%"></i></div>
 </section>
 
 <!-- 7 배운 점 + 마무리 (30초) -->
