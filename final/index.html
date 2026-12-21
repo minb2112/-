@@ -148,6 +148,13 @@
   .flow span{display:flex;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:15px;font-weight:700;margin-bottom:8px}
   .flow div:nth-child(n+5):nth-child(-n+7) span{background:var(--autumn)}
   .flow div:nth-child(n+8) span{background:var(--summer)}
+  .flow div:nth-child(n+11) span{background:var(--winter)}
+  /* 4장: 15단계를 3줄로 담기 */
+  .flow:has(div:nth-child(11)){gap:12px;margin-top:16px}
+  .flow:has(div:nth-child(11)) div{padding:12px 14px;font-size:17px;line-height:1.35}
+  .flow:has(div:nth-child(11)) b{font-size:21px;margin-bottom:2px}
+  .flow:has(div:nth-child(11)) span{width:28px;height:28px;font-size:13px;margin-bottom:6px}
+  .flow:has(div:nth-child(11)) + .note{margin-top:14px}
   .bars{margin-top:6px}
   .bars div{display:grid;grid-template-columns:190px 1fr 64px;align-items:center;gap:12px;margin:18px 0}
   .bars i{font-style:normal;font-size:22px}
@@ -233,8 +240,13 @@
     <div><span>8</span><b>페르소나</b>대표 그룹 4명</div>
     <div><span>9</span><b>기능 후보</b>꼭 필요 6 · 있으면 좋음 3</div>
     <div><span>10</span><b>메뉴 구조도</b>여행 동선 지도</div>
+    <div><span>11</span><b>AI 도우미</b>되묻고 체험을 골라 주는 에이전트</div>
+    <div><span>12</span><b>시험과 수정</b>4회 · 49개 상황</div>
+    <div><span>13</span><b>배포</b>GitHub → Vercel, 휴대폰 점검</div>
+    <div><span>14</span><b>가입 · 로그인</b>계정별 내 예약 (시연)</div>
+    <div><span>15</span><b>안드로이드 앱</b>자동 빌드 · QR 설치</div>
   </div>
-  <p class="note">1~4는 기획, 5~7은 확인과 보완, 8~10은 다음 단계(서비스 설계)를 위한 탐색입니다.</p>
+  <p class="note">1~4는 기획, 5~7은 확인과 보완, 8~10은 서비스 설계, 11~15는 중간평가 이후 직접 써 볼 수 있게 만든 단계입니다.</p>
   <div class="foot"><span>하나절 · 최종 발표</span><span>4</span></div>
 </section>
 
