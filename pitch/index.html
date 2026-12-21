@@ -100,6 +100,8 @@
   .step.stagger.shown>*:nth-child(3){transition-delay:.24s}
   .step.stagger.shown>*:nth-child(4){transition-delay:.36s}
   @media (prefers-reduced-motion:reduce){.step,.step.stagger>*{transition:none}}
+  .still *,.still *::after{transition:none!important;animation:none!important}
+  .still #ui{display:none}
 
   #ui{position:fixed;right:14px;bottom:12px;color:#9c8f80;font-size:13px;z-index:5;font-family:var(--sans)}
   @media print{
@@ -215,6 +217,7 @@
 
   const slides=[...document.querySelectorAll('.slide')], stage=document.getElementById('stage');
 
+  const H0=location.hash;
   let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
   // 장마다 단계 수 (data-step의 가장 큰 번호)
   const maxStep=slides.map(s=>Math.max(0,...[...s.querySelectorAll('[data-step]')].map(e=>+e.dataset.step)));
@@ -232,6 +235,9 @@
   function prev(){ if(shown>0) show(shown-1); else if(i>0) go(i-1,true); }
   function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
   addEventListener('resize',fit);fit();go(i);
+  // 영상용: 주소 끝 #4.2 = 4장에서 단계 2까지 보이기, ?still = 움직임 없이 멈춘 화면
+  if(/still/.test(location.search))document.body.classList.add('still');
+  {const m=H0.match(/^#\d+\.(\d+)$/);if(m)show(Math.min(+m[1],maxStep[i]));}
   addEventListener('keydown',e=>{
     if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}
     if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
