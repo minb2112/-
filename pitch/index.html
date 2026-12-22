@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>하나절 · 발표 (2분 15초)</title>
+<title>하나절 — 이 계절엔, 이것 하나. (최종 발표)</title>
 <style>
   :root{
     --cream:#FBF3E4; --paper:#fffdf8; --ink:#4A3322; --muted:#7a6650; --basalt:#3B3633; --line:#e6d9c3;
@@ -103,7 +103,14 @@
   .still *,.still *::after{transition:none!important;animation:none!important}
   .still #ui{display:none}
 
-  #ui{position:fixed;right:14px;bottom:12px;color:#9c8f80;font-size:13px;z-index:5;font-family:var(--sans)}
+  /* 넘기기: 화살표 키, 화면 누르기, 옆으로 밀기, 아래 버튼 */
+  #ui{position:fixed;right:12px;bottom:10px;display:flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:rgba(31,27,24,.72);color:#e6dccb;font:14px var(--sans);z-index:5}
+  #ui button{width:40px;height:36px;border:0;border-radius:999px;background:none;color:inherit;font:700 18px var(--sans);cursor:pointer}
+  #ui button:hover{background:rgba(255,255,255,.14)}
+  #ui button:focus-visible{outline:2px solid #ffd9a0}
+  #pg{min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+  html{touch-action:manipulation}
+  .end .links a{color:#ffd9a0;font-weight:700;text-decoration:underline;text-underline-offset:5px}
   @media print{
     @page{size:1280px 720px;margin:0}
     html,body{overflow:visible;background:none}
@@ -156,9 +163,9 @@
 <!-- 4~7 시연: 단계마다 캡처 한 장 + 설명 + 누를 곳 표시 (사진은 ../captures/demo/ 에 넣으면 바로 보임) -->
 <section class="slide demo">
   <div class="dleft">
-    <div class="tag">시연 ① · 앱 열기 (10초)</div>
+    <div class="tag">시연 ① · 앱 열기</div>
     <h2>QR 한 번이면<br>앱으로</h2>
-    <div class="say step" data-step="1"><b>누르기</b>휴대폰 카메라로 큐알 → '하나절' 앱 열기</div>
+    <div class="say step" data-step="1"><b>누르기</b>휴대폰 카메라로 QR → '하나절' 앱 열기</div>
     <div class="say step" data-step="2"><b>보이는 것</b>웹과 같은 첫 화면, 이번 계절의 체험 하나</div>
     <img class="miniqr" src="../app_download/hanajeol-apk-qr.png" alt="앱 다운로드 QR코드">
   </div>
@@ -167,7 +174,7 @@
 
 <section class="slide demo">
   <div class="dleft">
-    <div class="tag">시연 ② · 가입 (15초)</div>
+    <div class="tag">시연 ② · 가입</div>
     <h2>아이디만으로<br>가입하고 로그인</h2>
     <div class="say step" data-step="1"><b>누르기</b>예약하기 → 가입하기 → 아이디·비밀번호 → 가입</div>
     <div class="say step" data-step="2"><b>보이는 것</b>"hana01 로그인됨". 이메일은 받지 않아요</div>
@@ -177,7 +184,7 @@
 
 <section class="slide demo">
   <div class="dleft">
-    <div class="tag">시연 ③ · 예약 (15초)</div>
+    <div class="tag">시연 ③ · 예약</div>
     <h2>가을 14시, 2명<br>바로 예약</h2>
     <div class="say step" data-step="1"><b>누르기</b>가을 → 날짜 → 14:00 → 2명 → 예약하기</div>
     <div class="say step" data-step="2"><b>보이는 것</b>20,000원, '내 예약'에 바로 모임</div>
@@ -187,7 +194,7 @@
 
 <section class="slide demo">
   <div class="dleft">
-    <div class="tag">시연 ④ · AI 도우미 (20초)</div>
+    <div class="tag">시연 ④ · AI 도우미</div>
     <h2>물어보면, 되묻고<br>골라 주는 AI</h2>
     <div class="say step" data-step="1"><b>누르기</b>"10월 마지막 주, 연인이랑 둘이" → 비는 시간 답하기</div>
     <div class="say step" data-step="2"><b>보이는 것</b>가을 억새 14:00, 두 분 20,000원 추천</div>
@@ -202,12 +209,12 @@
   <h2>AI도 틀린다,<br>그래서 시험했다</h2>
   <p class="lead lesson step" data-step="1">49가지 상황으로 시험하며 고쳤고,<br>비밀번호와 키는 사람이 직접 다뤘습니다.</p>
   <p class="slogan step" data-step="2">이 계절엔, 이것 하나.</p>
-  <p class="links step" data-step="3">웹 <b>hanajeol.vercel.app</b> · 감사합니다</p>
+  <p class="links step" data-step="3">웹 <a href="https://hanajeol.vercel.app" target="_blank" rel="noopener">hanajeol.vercel.app</a> · <a href="../final/" target="_blank" rel="noopener">전체 기획 과정</a> · 감사합니다</p>
   <div class="qrs step" data-step="3"><img src="../app_download/hanajeol-apk-qr.png" alt="하나절 앱 다운로드 QR코드">앱 받기</div>
 </section>
 
 </div>
-<div id="ui"><span id="pg"></span> · ← → 키로 이동</div>
+<div id="ui"><button id="prev" type="button" aria-label="이전">‹</button><span id="pg"></span><button id="next" type="button" aria-label="다음">›</button></div>
 
 <script>
   // 로고: 원을 네 칸(네 계절)으로 나누고 그 계절 칸만 색으로 채움
@@ -243,6 +250,14 @@
     if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
     if(e.key==='Home')go(0); if(e.key==='End')go(slides.length-1,true);
   });
+  // 휴대폰: 화면을 누르면 다음, 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전 (링크와 버튼은 제외)
+  document.getElementById('next').onclick=e=>{next();e.currentTarget.blur();};
+  document.getElementById('prev').onclick=e=>{prev();e.currentTarget.blur();};
+  let sx=0,sy=0,swiped=false;
+  addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;swiped=false;},{passive:true});
+  addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){swiped=true;dx<0?next():prev();}},{passive:true});
+  addEventListener('click',e=>{if(swiped){swiped=false;return;}if(e.target.closest('a,#ui'))return;next();});
 </script>
 </body>
 </html>
