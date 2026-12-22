@@ -43,7 +43,7 @@
 - `android/`, `app_download/`: 안드로이드 앱과 다운로드 QR코드
 - `.github/workflows/`: APK를 만들어 Releases에 올리는 자동 빌드
 - `captures/`: 시연 화면과 대화 시험 캡처
-- `video/대본.json`: 발표 때 읽을 문장
+- `발표대본.html`: 3분 발표 대본과 연습용 타이머 (`video/대본.json`은 같은 문장)
 - `1_포스터안/`: 처음에 만든 포스터·카드뉴스 기획
 
 ---
