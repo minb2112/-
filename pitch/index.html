@@ -70,17 +70,21 @@
   .say + .say b{color:var(--summer)}
   .dleft h2{margin-bottom:6px}
   .miniqr{width:150px;height:150px;background:#fff;border-radius:14px;padding:8px;border:1px solid var(--line);margin-top:22px}
-  .phone{position:absolute;right:110px;top:36px;width:300px;height:648px;border-radius:38px;background:#2b2522;padding:12px;box-shadow:0 18px 40px rgba(74,51,34,.28)}
-  .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:28px;background:#fff}
-  .phone .ph{display:none;position:absolute;inset:12px;border-radius:28px;background:#f3ead9;border:3px dashed #b9a88f;color:var(--muted);font-size:22px;line-height:1.6;text-align:center;align-items:center;justify-content:center;flex-direction:column}
-  .phone .ph b{color:var(--ink);font-size:20px}
-  .phone.empty img{display:none}
-  .phone.empty .ph{display:flex}
-  /* 누를 곳 표시: 빨간 원이 퍼지듯 깜박임 */
-  .tap{position:absolute;left:var(--x);top:var(--y);width:70px;height:70px;margin:-35px 0 0 -35px;border:5px solid var(--winter);border-radius:50%;background:rgba(184,58,58,.18);box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(0,0,0,.3)}
-  .tap.shown::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:5px solid var(--winter);animation:ping 1.4s ease-out infinite}
-  @keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.8);opacity:0}}
-  @media (prefers-reduced-motion:reduce){.tap.shown::after{animation:none}}
+  .phone{position:absolute;right:110px;top:44px;width:304px;height:630px;border-radius:38px;background:#2b2522;padding:12px;box-shadow:0 18px 40px rgba(74,51,34,.28)}
+  .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#fff}
+  /* 볼 곳 표시: 버튼이나 글 둘레에 테두리를 두르고 나머지는 살짝 어둡게. 다음 단계가 나오면 앞 표시는 사라짐 */
+  .phone .scr{position:absolute;inset:12px;border-radius:28px;overflow:hidden}
+  .phone .scr img{border-radius:0}
+  .hl{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:4px solid var(--c);border-radius:var(--r,14px);box-shadow:0 0 0 3px #fff,0 0 0 900px rgba(30,20,12,.34);opacity:0;transition:opacity .35s ease}
+  .hl.shown{opacity:1}
+  .hl.shown:has(~.hl.shown){opacity:0}
+  .hl[data-step="1"]{--c:var(--winter)} .hl[data-step="2"]{--c:var(--summer)}
+  .qrbox{position:relative;width:150px;margin-top:22px} .qrbox .miniqr{margin-top:0;display:block}
+  .qrhl{position:absolute;inset:-7px;border:4px solid var(--winter);border-radius:20px;opacity:0;transition:opacity .35s ease} .qrhl.shown{opacity:1}
+  .slide:has(.hl[data-step="2"].shown) .qrhl{opacity:0}
+  .say{position:relative;padding-left:84px}
+  .say i{position:absolute;left:22px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:var(--winter);color:#fff;font:700 23px/44px var(--sans);text-align:center}
+  .say + .say i{background:var(--summer)}
 
   /* 7 배운 점 + 마무리 */
   .end .lesson{font-size:36px;line-height:1.55;color:#e6dccb;margin-top:26px;max-width:760px}
@@ -151,56 +155,56 @@
   <div class="tag">해결</div>
   <h2>계절마다, 체험 하나만</h2>
   <div class="seasons step stagger" data-step="1">
-    <figure><img src="../2_하나절_통합안/이미지/봄.png" alt="봄 꽃길"><figcaption><b>봄 · 꽃길 걷기</b><span>약 80분</span></figcaption></figure>
-    <figure><img src="../2_하나절_통합안/이미지/여름.png" alt="여름 바다"><figcaption><b>여름 · 바다 앞 휴식</b><span>약 50분</span></figcaption></figure>
-    <figure><img src="../2_하나절_통합안/이미지/가을.png" alt="가을 억새"><figcaption><b>가을 · 해 지기 전 억새</b><span>약 70분</span></figcaption></figure>
-    <figure><img src="../2_하나절_통합안/이미지/겨울.png" alt="겨울 동백"><figcaption><b>겨울 · 동백 곁에서</b><span>약 40분</span></figcaption></figure>
+    <figure><img src="../2_하나절_통합안/이미지/봄.png" alt="봄 꽃길"><figcaption><b>봄 · 꽃길 걷기</b></figcaption></figure>
+    <figure><img src="../2_하나절_통합안/이미지/여름.png" alt="여름 바다"><figcaption><b>여름 · 바다 앞 휴식</b></figcaption></figure>
+    <figure><img src="../2_하나절_통합안/이미지/가을.png" alt="가을 억새"><figcaption><b>가을 · 해 지기 전 억새</b></figcaption></figure>
+    <figure><img src="../2_하나절_통합안/이미지/겨울.png" alt="겨울 동백"><figcaption><b>겨울 · 동백 곁에서</b></figcaption></figure>
   </div>
-  <div class="pills step stagger" data-step="2"><span class="main">그 계절엔 딱 하나</span><span>짧게 40~80분</span><span>1인 10,000원 · 음료 포함</span></div>
+  <div class="pills step stagger" data-step="2"><span class="main">그 계절엔 딱 하나</span><span>네 계절 모두 40~60분</span><span>1인 10,000원 · 음료 포함</span></div>
   <div class="foot"><span>하나절</span><span></span></div>
 </section>
 
-<!-- 4~7 시연: 단계마다 캡처 한 장 + 설명 + 누를 곳 표시 (사진은 ../captures/demo/ 에 넣으면 바로 보임) -->
+<!-- 4~7 시연: 단계마다 캡처 한 장 + 설명 + 누를 곳 표시  -->
 <section class="slide demo">
   <div class="dleft">
     <div class="tag">시연 ① · 앱 열기</div>
     <h2>QR 한 번이면<br>앱으로</h2>
-    <div class="say step" data-step="1"><b>누르기</b>휴대폰 카메라로 QR → '하나절' 앱 열기</div>
-    <div class="say step" data-step="2"><b>보이는 것</b>웹과 같은 첫 화면, 이번 계절의 체험 하나</div>
-    <img class="miniqr" src="../app_download/hanajeol-apk-qr.png" alt="앱 다운로드 QR코드">
+    <div class="say step" data-step="1"><i>1</i><b>이렇게 해요</b>QR을 찍어 앱을 받고 열어요</div>
+    <div class="say step" data-step="2"><i>2</i><b>이렇게 보여요</b>첫 화면에 이번 계절 체험 하나만</div>
+    <div class="qrbox"><img class="miniqr" src="../app_download/hanajeol-apk-qr.png" alt="앱 다운로드 QR코드"><i class="qrhl" data-step="1"></i></div>
   </div>
-  <div class="phone"><img src="../captures/demo/01_앱_첫화면.jpg" alt="앱 첫 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>01_앱_첫화면.jpg</b></span><i class="tap step" data-step="1" style="--x:45%;--y:60%"></i></div>
+  <div class="phone"><div class="scr"><img src="../captures/demo/01_앱_첫화면.jpg" alt="앱 첫 화면"><i class="hl" data-step="2" style="--x:3.7%;--y:72.7%;--w:92.5%;--h:26.6%;--r:14px"></i></div></div>
 </section>
 
 <section class="slide demo">
   <div class="dleft">
     <div class="tag">시연 ② · 가입</div>
     <h2>아이디만으로<br>가입하고 로그인</h2>
-    <div class="say step" data-step="1"><b>누르기</b>예약하기 → 가입하기 → 아이디·비밀번호 → 가입</div>
-    <div class="say step" data-step="2"><b>보이는 것</b>"hana01 로그인됨". 이메일은 받지 않아요</div>
+    <div class="say step" data-step="1"><i>1</i><b>이렇게 해요</b>아이디와 비밀번호만 적어요</div>
+    <div class="say step" data-step="2"><i>2</i><b>그다음은</b>'가입하기'만 누르면 끝, 이메일은 안 받아요</div>
   </div>
-  <div class="phone"><img src="../captures/demo/02_가입_로그인.jpg" alt="가입하고 로그인한 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>02_가입_로그인.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:80%"></i></div>
+  <div class="phone"><div class="scr"><img src="../captures/demo/02_가입_로그인.jpg" alt="가입하고 로그인한 화면"><i class="hl" data-step="1" style="--x:7.5%;--y:37.7%;--w:85.1%;--h:37.9%;--r:14px"></i><i class="hl" data-step="2" style="--x:9.1%;--y:76.8%;--w:81.9%;--h:6.7%;--r:24px"></i></div></div>
 </section>
 
 <section class="slide demo">
   <div class="dleft">
     <div class="tag">시연 ③ · 예약</div>
     <h2>가을 14시, 2명<br>바로 예약</h2>
-    <div class="say step" data-step="1"><b>누르기</b>가을 → 날짜 → 14:00 → 2명 → 예약하기</div>
-    <div class="say step" data-step="2"><b>보이는 것</b>20,000원, '내 예약'에 바로 모임</div>
+    <div class="say step" data-step="1"><i>1</i><b>이렇게 해요</b>계절, 날짜, 시간, 인원을 고르고 예약해요</div>
+    <div class="say step" data-step="2"><i>2</i><b>이렇게 보여요</b>예약 내용과 금액이 한눈에 정리돼요</div>
   </div>
-  <div class="phone"><img src="../captures/demo/03_예약_완료.jpg" alt="예약을 마친 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>03_예약_완료.jpg</b></span><i class="tap step" data-step="1" style="--x:50%;--y:19.5%"></i></div>
+  <div class="phone"><div class="scr"><img src="../captures/demo/03_예약_완료.jpg" alt="예약을 마친 화면"><i class="hl" data-step="1" style="--x:9.1%;--y:15.8%;--w:81.9%;--h:6.7%;--r:24px"></i><i class="hl" data-step="2" style="--x:3.7%;--y:30.0%;--w:92.5%;--h:45.8%;--r:14px"></i></div></div>
 </section>
 
 <section class="slide demo">
   <div class="dleft">
     <div class="tag">시연 ④ · AI 도우미</div>
     <h2>물어보면, 되묻고<br>골라 주는 AI</h2>
-    <div class="say step" data-step="1"><b>누르기</b>"10월 마지막 주, 연인이랑 둘이" → 비는 시간 답하기</div>
-    <div class="say step" data-step="2"><b>보이는 것</b>가을 억새 14:00, 두 분 20,000원 추천</div>
+    <div class="say step" data-step="1"><i>1</i><b>이렇게 해요</b>비는 시간을 편하게 말해요</div>
+    <div class="say step" data-step="2"><i>2</i><b>이렇게 답해요</b>가을 억새, 14:00, 두 분 20,000원</div>
     <p class="note step" data-step="3">도우미는 따로 시험 중인 페이지예요. 정해지지 않은 건 지어내지 않아요.</p>
   </div>
-  <div class="phone"><img src="../captures/demo/04_도우미_추천.jpg" alt="도우미가 체험을 추천한 화면" onerror="this.parentElement.classList.add('empty')"><span class="ph">사진 자리<br><b>04_도우미_추천.jpg</b></span><i class="tap step" data-step="1" style="--x:70%;--y:21%"></i></div>
+  <div class="phone"><div class="scr"><img src="../captures/demo/04_도우미_추천.jpg" alt="도우미가 체험을 추천한 화면"><i class="hl" data-step="1" style="--x:18.9%;--y:15.4%;--w:73.6%;--h:10.5%;--r:14px"></i><i class="hl" data-step="2" style="--x:7.5%;--y:25.6%;--w:73.6%;--h:35.7%;--r:14px"></i></div></div>
 </section>
 
 <!-- 7 배운 점 + 마무리 (30초) -->
